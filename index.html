@@ -1,0 +1,610 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#172b3a">
+<title>Góc Văn — Thư viện văn học</title>
+<style>
+:root{--bg:#f5f6f4;--paper:#fff;--ink:#172b3a;--muted:#66737d;--line:#e4e8e7;--accent:#bd8b50;--soft:#edf1ef;--shadow:0 12px 34px #172b3a12}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}a{color:inherit;text-decoration:none}.shell{max-width:1240px;margin:auto;padding:0 28px}.topbar{height:76px;background:var(--paper);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}.nav{height:100%;display:flex;align-items:center;gap:30px}.brand{display:flex;align-items:center;gap:11px;font-weight:850;font-size:19px;letter-spacing:-.5px;white-space:nowrap}.brand-mark{width:38px;height:38px;border-radius:12px;background:var(--ink);color:#f4dfc1;display:grid;place-items:center;font-family:Georgia,serif;font-size:23px}.navlinks{display:flex;gap:23px;margin-left:22px;color:var(--muted);font-weight:600;font-size:14px}.navlinks a:hover,.navlinks a.active{color:var(--ink)}.navtools{margin-left:auto;display:flex;gap:9px;align-items:center}.iconbtn,.menu-btn{border:1px solid var(--line);background:var(--paper);color:var(--ink);width:40px;height:40px;border-radius:12px;display:grid;place-items:center}.menu-btn{display:none}.hero{padding:58px 0 34px;display:grid;grid-template-columns:1.15fr .85fr;gap:30px;align-items:center}.eyebrow{color:#a8753e;text-transform:uppercase;letter-spacing:2px;font-size:11px;font-weight:800}.hero h1{font:700 clamp(38px,5vw,62px)/1.08 Georgia,serif;letter-spacing:-1.7px;margin:13px 0 17px;max-width:650px}.hero p{color:var(--muted);font-size:16px;max-width:560px;margin:0 0 25px}.actions{display:flex;gap:11px;flex-wrap:wrap}.btn{border:1px solid var(--ink);background:var(--ink);color:white;border-radius:12px;padding:11px 17px;font-weight:700}.btn.secondary{background:transparent;color:var(--ink);border-color:var(--line)}.hero-art{min-height:280px;border-radius:24px;background:linear-gradient(140deg,#1a3446,#294a5a 65%,#b58b5b);position:relative;overflow:hidden;box-shadow:var(--shadow);padding:25px;color:#fff}.hero-art:before{content:"";position:absolute;width:260px;height:260px;border:1px solid #ffffff40;border-radius:50%;right:-55px;top:-75px;box-shadow:0 0 0 25px #ffffff0b,0 0 0 55px #ffffff08}.hero-art:after{content:"";position:absolute;width:180px;height:240px;background:#f3e8d7;right:58px;bottom:-56px;transform:rotate(9deg);border-radius:7px;box-shadow:14px 13px 0 #101f2b55}.art-kicker{font-size:11px;letter-spacing:2px;color:#e8d6bb;position:relative;z-index:1}.art-quote{font:italic 30px/1.25 Georgia,serif;max-width:310px;margin-top:40px;position:relative;z-index:1}.art-foot{position:absolute;bottom:22px;left:25px;font-size:12px;color:#e3e9e9;z-index:2}.searchbar{display:flex;gap:10px;max-width:660px;background:var(--paper);padding:8px;border:1px solid var(--line);border-radius:15px;box-shadow:var(--shadow)}.searchbar input{border:0;outline:0;flex:1;min-width:0;padding:7px 10px;background:transparent;color:var(--ink)}.searchbar button{border:0;border-radius:10px;background:var(--accent);color:white;padding:9px 15px;font-weight:700}.section{padding:30px 0}.section-head{display:flex;align-items:end;justify-content:space-between;gap:15px;margin-bottom:18px}.section h2{font:700 28px/1.2 Georgia,serif;margin:4px 0}.sub{color:var(--muted);font-size:13px}.textlink{color:#a8753e;font-weight:700;font-size:13px}.categories{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}.cat{background:var(--paper);border:1px solid var(--line);border-radius:15px;padding:17px 14px;text-align:left;transition:.2s}.cat:hover,.cat.selected{border-color:var(--accent);transform:translateY(-2px);box-shadow:var(--shadow)}.cat .emoji{font-size:23px}.cat strong{display:block;margin-top:9px;font-size:14px}.cat small{color:var(--muted)}.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}.toolbar select{border:1px solid var(--line);background:var(--paper);color:var(--ink);padding:10px 12px;border-radius:11px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.work{background:var(--paper);border:1px solid var(--line);border-radius:17px;overflow:hidden;transition:.2s}.work:hover{transform:translateY(-3px);box-shadow:var(--shadow)}.cover{height:155px;padding:19px;display:flex;flex-direction:column;justify-content:space-between;color:white;position:relative;overflow:hidden}.cover:after{content:"";position:absolute;width:145px;height:145px;border:1px solid #ffffff50;border-radius:50%;right:-28px;bottom:-65px;box-shadow:0 0 0 18px #ffffff0d,0 0 0 38px #ffffff0d}.cover .type{font-size:10px;letter-spacing:1.7px;text-transform:uppercase;opacity:.85;z-index:1}.cover b{font:700 26px/1.12 Georgia,serif;max-width:80%;z-index:1}.cover em{font-size:12px;opacity:.85;z-index:1}.workbody{padding:16px}.workbody h3{font:700 19px Georgia,serif;margin:0 0 4px}.workbody p{color:var(--muted);font-size:13px;margin:8px 0 13px;min-height:40px}.meta{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:12px}.pill{background:var(--soft);padding:4px 8px;border-radius:20px;font-size:11px;color:var(--ink)}.cardactions{display:flex;gap:8px;margin-top:14px}.smallbtn{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:9px;padding:7px 10px;font-size:12px;font-weight:700}.smallbtn.primary{background:var(--ink);color:white;border-color:var(--ink)}.two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px}.feature{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:23px;display:flex;gap:18px}.feature-icon{width:48px;height:48px;border-radius:14px;background:var(--soft);display:grid;place-items:center;font-size:23px;flex-shrink:0}.feature h3{font:700 20px Georgia,serif;margin:0 0 5px}.feature p{margin:0;color:var(--muted);font-size:13px}.feature a{display:inline-block;margin-top:12px;color:#a8753e;font-size:13px;font-weight:700}.knowledge-list{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.knowledge{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:17px}.knowledge h3{margin:0 0 5px;font:700 17px Georgia,serif}.knowledge p{margin:0;color:var(--muted);font-size:13px}.footer{margin-top:45px;background:#172b3a;color:#d8e0e3;padding:32px 0}.footer-inner{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.footer p{color:#aebbc1;font-size:13px;margin:7px 0}.empty{grid-column:1/-1;padding:40px;text-align:center;background:var(--paper);border:1px dashed var(--line);border-radius:16px;color:var(--muted)}
+/* modal and reading */
+.overlay{position:fixed;inset:0;background:#101b24a8;z-index:50;display:none;align-items:center;justify-content:center;padding:20px}.overlay.show{display:flex}.modal{background:var(--paper);color:var(--ink);width:min(900px,100%);max-height:90vh;overflow:auto;border-radius:20px;box-shadow:0 30px 90px #0004}.modalhead{padding:20px 24px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;background:var(--paper);z-index:2}.modalhead h2{font:700 24px Georgia,serif;margin:0}.modalcontent{padding:25px 7%;}.reader-meta{color:var(--muted);font-size:13px}.reader-content{font:17px/1.9 Georgia,serif;max-width:680px;margin:25px auto;white-space:pre-line}.reader-content h3{font:700 20px Georgia,serif}.reader-tools{display:flex;gap:8px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:17px}.reader-tools button{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:9px;padding:8px 11px}.notearea{width:100%;min-height:100px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:11px;padding:12px;margin-top:10px}.close{border:0;background:var(--soft);color:var(--ink);border-radius:10px;width:36px;height:36px;font-size:20px}.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--ink);color:white;padding:10px 16px;border-radius:10px;z-index:80;display:none;font-size:13px}
+body.dark{--bg:#101a22;--paper:#182630;--ink:#e8edf0;--muted:#a9b6bd;--line:#2a3b46;--soft:#233641;--shadow:0 12px 34px #0003}
+body.dark .footer{background:#0b141b}
+@media(max-width:850px){.navlinks{display:none;position:absolute;top:75px;left:0;right:0;margin:0;padding:15px 28px;background:var(--paper);border-bottom:1px solid var(--line);flex-direction:column;gap:13px}.navlinks.open{display:flex}.menu-btn{display:grid}.hero{grid-template-columns:1fr;padding-top:40px}.hero-art{min-height:235px}.categories{grid-template-columns:repeat(3,1fr)}.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.shell{padding:0 16px}.topbar{height:66px}.nav{gap:12px}.navlinks{top:65px}.brand{font-size:17px}.hero{padding:32px 0 20px;gap:22px}.hero h1{font-size:42px}.hero p{font-size:14px}.hero-art{min-height:210px}.art-quote{font-size:25px;margin-top:30px}.categories{grid-template-columns:repeat(2,1fr);gap:9px}.cat{padding:13px}.grid{grid-template-columns:1fr}.cover{height:135px}.two-col,.knowledge-list{grid-template-columns:1fr}.section{padding:24px 0}.section h2{font-size:25px}.feature{padding:17px}.modalcontent{padding:20px}.reader-content{font-size:16px}.searchbar button{padding:8px 11px}}
+
+/* Temporary learning event */
+.event-fab{position:fixed;right:22px;bottom:22px;z-index:35;border:0;border-radius:999px;background:#a8753e;color:#fff;padding:12px 17px 12px 13px;box-shadow:0 10px 30px #172b3a35;display:flex;align-items:center;gap:10px;font-weight:800}
+.event-fab .event-star{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#ffffff24;font-size:17px}
+.event-fab small{display:block;font-size:10px;font-weight:600;opacity:.85;letter-spacing:.4px}
+.event-modal{width:min(1120px,100%)}
+.event-intro{background:linear-gradient(120deg,#172b3a,#315366);color:#fff;padding:24px 28px}
+.event-intro .eyebrow{color:#e4c79f}
+.event-intro h2{font:700 29px/1.2 Georgia,serif;margin:7px 0}
+.event-intro p{margin:0;color:#dce5e8;font-size:13px;max-width:760px}
+.compare-wrap{padding:22px 24px 28px}
+.compare-table{width:100%;border-collapse:separate;border-spacing:0;table-layout:fixed;font-size:12px;line-height:1.5;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.compare-table th,.compare-table td{padding:12px 11px;text-align:left;vertical-align:top;border-right:1px solid var(--line);border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.compare-table th{background:#20384a;color:#fff;font-size:12px}
+.compare-table th:first-child{width:14%}
+.compare-table td:first-child{font-weight:800;background:var(--soft)}
+.compare-table tr:last-child td{border-bottom:0}
+.compare-table th:last-child,.compare-table td:last-child{border-right:0}
+.compare-note{margin:15px 0 0;padding:13px 15px;background:var(--soft);border-radius:11px;color:var(--muted);font-size:12px}
+.event-close-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:17px;flex-wrap:wrap}
+.event-close-row label{font-size:12px;color:var(--muted);display:flex;gap:8px;align-items:center}
+.event-close-row button{border:0;background:var(--ink);color:white;border-radius:10px;padding:10px 16px;font-weight:700}
+@media(max-width:760px){
+ .event-fab{right:13px;bottom:13px;padding:9px 12px 9px 9px;font-size:12px}
+ .event-fab .event-star{width:27px;height:27px}
+ .event-modal{max-height:94vh}
+ .compare-wrap{padding:15px 12px 20px}
+ .compare-table{font-size:11px;min-width:760px}
+ .compare-scroll{overflow-x:auto;padding-bottom:5px}
+ .event-intro{padding:20px}
+ .event-intro h2{font-size:24px}
+}
+
+
+.exam-fab{position:fixed;right:22px;bottom:88px;z-index:36;border:0;border-radius:999px;background:#315b72;color:#fff;padding:12px 17px 12px 13px;box-shadow:0 10px 30px #172b3a35;display:flex;align-items:center;gap:10px;font-weight:800}
+.exam-fab small{display:block;font-size:10px;font-weight:600;opacity:.85;letter-spacing:.4px}
+.exam-modal{width:min(920px,100%)}
+.exam-banner{background:linear-gradient(120deg,#20384a,#47768a);color:#fff;padding:22px 26px}
+.exam-banner .eyebrow{color:#e4c99e}.exam-banner h2{font:700 27px Georgia,serif;margin:7px 0}.exam-banner p{color:#e0e9ed;font-size:13px;margin:0}
+.exam-body{padding:22px 26px}.exam-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.exam-stat,.exam-block{background:var(--soft);border-radius:12px;padding:14px}.exam-stat b{display:block;font:700 22px Georgia,serif}.exam-stat span{font-size:11px;color:var(--muted)}
+.exam-block{background:var(--paper);border:1px solid var(--line);margin-top:13px}.exam-block h3{font:700 18px Georgia,serif;margin:0 0 8px}.exam-block p,.exam-block li{font-size:13px;color:var(--muted)}
+.exam-block ul{padding-left:20px}.exam-table{width:100%;border-collapse:collapse;font-size:12px}.exam-table td,.exam-table th{padding:8px;border-bottom:1px solid var(--line);text-align:left}.exam-table th{background:var(--soft)}
+.exam-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.exam-note{background:#fff4e3;color:#79572f;border-radius:10px;padding:12px;font-size:12px;margin-top:13px}
+@media(max-width:760px){.exam-fab{right:13px;bottom:77px;padding:9px 12px;font-size:12px}.exam-body{padding:15px}.exam-grid{grid-template-columns:1fr}.exam-banner h2{font-size:23px}.exam-stats{gap:6px}.exam-stat{padding:9px}.exam-stat b{font-size:18px}}
+
+.outline-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.outline-card{background:var(--paper);border:1px solid var(--line);border-radius:17px;padding:22px}
+.outline-card h3{font:700 22px/1.25 Georgia,serif;margin:8px 0}
+.outline-card h4{font-size:14px;margin:18px 0 6px;color:#a8753e}
+.outline-card ul,.outline-card ol{padding-left:21px;margin:7px 0 0}
+.outline-card li{padding:3px 0;color:var(--muted)}
+.outline-tag{font-size:10px;letter-spacing:1.5px;font-weight:800;color:#a8753e}
+.outline-note,.outline-reminder{background:var(--soft);border-radius:12px;padding:12px 14px;margin-top:16px;font-size:13px}
+.outline-reminder{line-height:1.7}
+.footer-inner{align-items:start}
+.footer small{color:#d4dce0}
+@media(max-width:760px){.outline-grid{grid-template-columns:1fr}.outline-card{padding:18px}}
+
+</style>
+</head>
+<body>
+<header class="topbar">
+ <div class="shell nav">
+  <a class="brand" href="#"><span class="brand-mark">V.</span><span>GÓC VĂN</span></a>
+  <nav class="navlinks" id="navlinks">
+   <a class="active" href="#home">Trang chủ</a><a href="#library">Thư viện</a><a href="#tiengviet">Tiếng Việt</a><a href="#knowledge">Kiến thức</a><a href="#outlines">Dàn ý</a><a href="#authors">Tác giả</a><a href="#saved">Đã lưu</a>
+  </nav>
+  <div class="navtools"><button class="iconbtn" id="themeBtn" title="Đổi giao diện" aria-label="Đổi giao diện">☾</button><button class="menu-btn" id="menuBtn" aria-label="Mở menu">☰</button></div>
+ </div>
+</header>
+<main class="shell" id="home">
+ <section class="hero">
+  <div>
+   <div class="eyebrow">THƯ VIỆN VĂN HỌC SỐ</div>
+   <h1>Mỗi trang sách,<br>một thế giới mở ra.</h1>
+   <p>Khám phá tác phẩm, tìm hiểu đặc trưng thể loại và xây dựng cách đọc văn học của riêng bạn — tất cả trong một không gian học tập.</p>
+   <div class="actions"><a class="btn" href="#library">Khám phá thư viện　→</a><a class="btn secondary" href="#knowledge">Góc kiến thức</a></div>
+  </div>
+  <div class="hero-art"><div class="art-kicker">GÓC VĂN · KHÔNG GIAN ĐỌC</div><div class="art-quote">“Văn chương mở ra những chân trời của cảm xúc và suy tưởng.”</div><div class="art-foot">ĐỌC · HIỂU · CẢM NHẬN</div></div>
+ </section>
+ <div class="searchbar"><span style="padding:8px 5px 8px 10px;color:var(--muted)">⌕</span><input id="searchInput" placeholder="Tìm tác phẩm, tác giả hoặc thể loại..." aria-label="Tìm kiếm"><button id="searchBtn">Tìm kiếm</button></div>
+ <section class="section">
+  <div class="section-head"><div><div class="eyebrow">BẮT ĐẦU KHÁM PHÁ</div><h2>Đi theo thể loại bạn yêu thích</h2><div class="sub">Chọn một thể loại để lọc tác phẩm trong thư viện.</div></div></div>
+  <div class="categories" id="categories">
+   <button class="cat" data-category="Thơ"><span class="emoji">✒️</span><strong>Thơ</strong><small>Thơ trữ tình, thơ tự do...</small></button>
+   <button class="cat" data-category="Truyện ngắn"><span class="emoji">📖</span><strong>Truyện ngắn</strong><small>Nhân vật, tình huống...</small></button>
+   <button class="cat" data-category="Tiểu thuyết"><span class="emoji">📚</span><strong>Tiểu thuyết</strong><small>Thế giới nghệ thuật dài hơi</small></button>
+   <button class="cat" data-category="Nghị luận"><span class="emoji">🖋️</span><strong>Nghị luận</strong><small>Luận đề và lập luận</small></button>
+   <button class="cat" data-category="Truyền kì"><span class="emoji">🌙</span><strong>Truyền kì</strong><small>Hiện thực và kì ảo</small></button>
+   <button class="cat" data-category="Kí"><span class="emoji">🧭</span><strong>Kí & tùy bút</strong><small>Cái tôi và trải nghiệm</small></button>
+  </div>
+ </section>
+ <section class="section" id="library">
+  <div class="section-head"><div><div class="eyebrow">TỦ SÁCH CỦA BẠN</div><h2>Thư viện tác phẩm</h2><div class="sub" id="resultCount">Chọn một tác phẩm để đọc phần giới thiệu, nội dung khái quát và gợi ý đọc hiểu.</div></div><a class="textlink" href="#library" id="clearFilters">Xóa bộ lọc ↗</a></div>
+  <div class="toolbar"><select id="genreFilter" aria-label="Lọc thể loại"><option value="">Tất cả thể loại</option><option>Thơ</option><option>Truyện ngắn</option><option>Tiểu thuyết</option><option>Nghị luận</option><option>Truyền kì</option><option>Kí</option><option>Hài kịch</option><option>Kịch</option><option>Thông tin</option></select><select id="periodFilter" aria-label="Lọc giai đoạn"><option value="">Mọi giai đoạn</option><option>Trung đại</option><option>Hiện đại</option><option>Đương đại</option></select><select id="sortFilter" aria-label="Sắp xếp"><option value="featured">Gợi ý trước</option><option value="title">Tên A–Z</option></select></div>
+  <div style="background:var(--soft);border-radius:12px;padding:11px 14px;margin-bottom:15px;color:var(--muted);font-size:13px"><b style="color:var(--ink)">Kho tác phẩm:</b> Thư viện đã bổ sung các văn bản theo SGK Ngữ văn 12 – Kết nối tri thức (tập 1 và tập 2). Chọn “Đọc giới thiệu tác phẩm” để xem giới thiệu, tóm lược, gợi ý đọc và ghi chú.</div><div class="grid" id="worksGrid"></div>
+ </section>
+ 
+ <section class="section" id="tiengviet">
+  <div class="section-head"><div><div class="eyebrow">NGÔN NGỮ &amp; PHƯƠNG PHÁP</div><h2>Góc Tiếng Việt</h2><div class="sub">Mẹo chính tả, công thức đọc hiểu thơ – truyện, nghị luận, văn bản thông tin và kiến thức nền tảng (chỉ nội dung chữ, không dùng ảnh từ tài liệu gốc).</div></div></div>
+  <div class="two-col">
+   <article class="feature"><div class="feature-icon">✏️</div><div><h3>Mẹo chính tả tiếng Việt</h3><p>Dấu hỏi – ngã trong từ láy, Hán Việt; phân biệt nổi/nỗi, nghỉ/nghĩ, s/x và các cặp từ dễ lẫn.</p><a href="#" data-lesson="chinh-ta">Xem mẹo →</a></div></article>
+   <article class="feature"><div class="feature-icon">📜</div><div><h3>Công thức đọc hiểu thơ</h3><p>Quy trình làm bài, chủ thể trữ tình, hình ảnh – ngôn ngữ – nhịp thơ, thông điệp và checklist tự kiểm.</p><a href="#" data-lesson="doc-hieu-tho">Xem công thức →</a></div></article>
+   <article class="feature"><div class="feature-icon">📚</div><div><h3>Đặc trưng đọc hiểu truyện</h3><p>5 điều cần tìm, công thức phân tích nhân vật – đoạn truyện – chủ đề – chi tiết – ngôn ngữ.</p><a href="#" data-lesson="doc-hieu-truyen">Xem công thức →</a></div></article>
+   <article class="feature"><div class="feature-icon">⚖️</div><div><h3>Văn bản nghị luận</h3><p>Luận đề – luận điểm – lí lẽ – dẫn chứng; nghị luận xã hội và cách triển khai.</p><a href="#" data-lesson="nghi-luan">Xem chi tiết →</a></div></article>
+   <article class="feature"><div class="feature-icon">📊</div><div><h3>Văn bản thông tin</h3><p>Dữ liệu sơ cấp/thứ cấp, hình thức, cước chú, mô hình tổ chức thông tin.</p><a href="#" data-lesson="thong-tin">Xem đặc trưng →</a></div></article>
+   <article class="feature"><div class="feature-icon">🏛️</div><div><h3>Tổng quan văn học Việt Nam</h3><p>Văn học dân gian &amp; văn học viết; trung đại – hiện đại; đặc điểm nội dung và nghệ thuật.</p><a href="#" data-lesson="tong-quan-vh">Xem tổng quan →</a></div></article>
+   <article class="feature"><div class="feature-icon">🏯</div><div><h3>Văn học trung đại</h3><p>Các giai đoạn, nội dung lớn, nghệ thuật, thể loại và tác gia tiêu biểu.</p><a href="#" data-lesson="vh-trung-dai">Xem sơ đồ →</a></div></article>
+   <article class="feature"><div class="feature-icon">🎵</div><div><h3>Vần – Luật – Niêm – Đối</h3><p>Quy ước bằng–trắc, hiệp vần, luật, niêm, đối trong thơ Đường luật; mức độ hòa âm của vần.</p><a href="#" data-lesson="van-luat">Xem lý thuyết →</a></div></article>
+  </div>
+ </section>
+<section class="section" id="knowledge">
+  <div class="section-head"><div><div class="eyebrow">HỌC CÁCH ĐỌC</div><h2>Kiến thức văn học</h2><div class="sub">Những công cụ nền tảng để đọc sâu và phân tích tốt hơn.</div></div></div>
+  <div class="two-col">
+   <article class="feature"><div class="feature-icon">✒️</div><div><h3>Đọc hiểu thơ</h3><p>Nhận diện chủ thể trữ tình, hình ảnh, ngôn ngữ, nhịp điệu và mạch cảm xúc.</p><a href="#" data-lesson="poetry">Khám phá bài học →</a></div></article>
+   <article class="feature"><div class="feature-icon">📖</div><div><h3>Đọc hiểu truyện</h3><p>Tìm hiểu cốt truyện, tình huống, nhân vật, người kể chuyện và điểm nhìn.</p><a href="#" data-lesson="story">Khám phá bài học →</a></div></article>
+   <article class="feature"><div class="feature-icon">🖋️</div><div><h3>Văn bản nghị luận</h3><p>Phân biệt luận đề, luận điểm, lí lẽ, bằng chứng và cách tổ chức lập luận.</p><a href="#" data-lesson="argument">Khám phá bài học →</a></div></article>
+   <article class="feature"><div class="feature-icon">🌙</div><div><h3>Yếu tố kì ảo</h3><p>Nhận biết vai trò của chi tiết kì ảo trong truyện truyền kì và truyện kể.</p><a href="#" data-lesson="fantasy">Khám phá bài học →</a></div></article>
+  </div>
+  <div class="knowledge-list" style="margin-top:14px">
+   <article class="knowledge"><h3>Phân tích nhân vật</h3><p>Hành động, lời nói, tâm lí, quan hệ và sự phát triển của nhân vật.</p></article>
+   <article class="knowledge"><h3>Người kể chuyện & điểm nhìn</h3><p>Ai kể chuyện? Câu chuyện được nhìn qua ý thức của ai?</p></article>
+   <article class="knowledge"><h3>Nghị luận văn học</h3><p>Xây dựng luận điểm, chọn dẫn chứng và phân tích tác dụng nghệ thuật.</p></article>
+  </div>
+ </section>
+
+ <section class="section" id="outlines">
+  <div class="section-head"><div><div class="eyebrow">CẨM NANG VIẾT VĂN</div><h2>Dàn ý & phương pháp làm bài</h2><div class="sub">Tổng hợp từ hai tài liệu bạn gửi: dàn ý nghị luận tuổi trẻ và khung so sánh hai tác phẩm theo sách Kết nối tri thức.</div></div></div>
+  <div class="outline-grid">
+   <article class="outline-card"><div class="outline-tag">01 · NGHỊ LUẬN XÃ HỘI</div><h3>Vấn đề liên quan đến tuổi trẻ</h3><p class="sub">Theo tài liệu “Dàn ý tham khảo – NL về một vấn đề liên quan đến tuổi trẻ”.</p>
+    <h4>I. Mở bài</h4><ul><li>Dẫn dắt từ đặc điểm tuổi trẻ, thực tiễn cuộc sống hoặc ý nghĩa của vấn đề.</li><li>Giới thiệu đúng vấn đề nghị luận theo yêu cầu đề bài.</li></ul>
+    <h4>II. Thân bài</h4><ol><li><b>Giải thích vấn đề:</b> làm rõ khái niệm trọng tâm, bản chất và ý nghĩa; khái quát vấn đề đặt ra.</li><li><b>Phân tích, bàn luận:</b> xem xét ý nghĩa với bản thân, quá trình trưởng thành, gia đình – xã hội và tương lai đất nước.</li><li><b>Biểu hiện:</b> trong nhận thức, suy nghĩ, hành động, việc làm, thái độ và lối sống.</li><li><b>Dẫn chứng:</b> chọn người thật, việc thật tiêu biểu; phân tích theo công thức: nhân vật/sự việc → hành động → kết quả → ý nghĩa.</li><li><b>Mở rộng – phản biện:</b> phê phán biểu hiện trái ngược, nhìn vấn đề từ góc độ khác và khẳng định giá trị đúng đắn.</li><li><b>Giải pháp:</b> với bản thân người trẻ, gia đình – nhà trường và xã hội.</li><li><b>Bài học:</b> rút ra nhận thức và hành động cụ thể của bản thân.</li></ol>
+    <h4>III. Kết bài</h4><ul><li>Khẳng định lại ý nghĩa của vấn đề đối với tuổi trẻ.</li><li>Gửi gắm thông điệp: tuổi trẻ cần có mục tiêu, bản lĩnh, trách nhiệm và nỗ lực.</li></ul>
+    <div class="outline-note"><b>Mẹo nhớ:</b> Giải thích → Bàn luận → Biểu hiện → Dẫn chứng → Phản biện → Giải pháp → Bài học.</div>
+   </article>
+   <article class="outline-card"><div class="outline-tag">02 · NGHỊ LUẬN VĂN HỌC</div><h3>So sánh, đánh giá hai tác phẩm thơ</h3><p class="sub">Theo tài liệu “Cấu trúc bài văn nghị luận so sánh, đánh giá hai tác phẩm thơ – theo sách Kết nối”.</p>
+    <h4>I. Mở bài</h4><ul><li>Giới thiệu khái quát hai tác giả và hai tác phẩm.</li><li>Nêu vấn đề nghị luận: so sánh, đánh giá điểm tương đồng và khác biệt về nội dung, nghệ thuật.</li><li>Nhận định khái quát nét riêng của mỗi tác phẩm.</li></ul>
+    <h4>II. Thân bài</h4><ol><li><b>Khái quát:</b> hoàn cảnh sáng tác, xuất xứ, vị trí, đề tài và cảm hứng chủ đạo (nếu cần).</li><li><b>Tương đồng về nội dung:</b> đề tài, chủ đề, cảm hứng, tư tưởng, tình cảm, hình tượng và thông điệp.</li><li><b>Tương đồng về nghệ thuật:</b> thể thơ, ngôn ngữ, hình ảnh, biện pháp tu từ, giọng điệu và cách tổ chức cảm xúc.</li><li><b>Khác biệt:</b> làm rõ cách cảm nhận đề tài, hình tượng, cái tôi trữ tình và dấu ấn nghệ thuật riêng của từng tác giả.</li><li><b>Lí giải:</b> từ đề tài, thời đại, hoàn cảnh sáng tác, trải nghiệm và phong cách nghệ thuật.</li><li><b>Đánh giá:</b> khẳng định giá trị, sức hấp dẫn và đóng góp riêng của mỗi tác phẩm.</li></ol>
+    <h4>III. Kết bài</h4><ul><li>Khái quát điểm gặp gỡ và nét riêng của hai tác phẩm.</li><li>Đánh giá giá trị, sức gợi và ấn tượng của bản thân.</li></ul>
+    <div class="outline-note"><b>Công thức:</b> Mở bài → Khái quát → Tương đồng → Khác biệt → Lí giải → Đánh giá → Kết bài.</div>
+   </article>
+   <article class="outline-card"><div class="outline-tag">03 · NGHỊ LUẬN VĂN HỌC</div><h3>So sánh, đánh giá hai tác phẩm truyện</h3><p class="sub">Theo tài liệu dàn ý chi tiết bài văn so sánh hai tác phẩm truyện trong file Kết nối tri thức.</p>
+    <h4>I. Mở bài</h4><ul><li>Giới thiệu hai tác giả, hai tác phẩm và phương diện cần so sánh.</li><li>Nêu nhận định khái quát về điểm gặp gỡ và nét riêng.</li></ul>
+    <h4>II. Thân bài</h4><ol><li><b>Khái quát:</b> tác giả, hoàn cảnh sáng tác, xuất xứ, đề tài, chủ đề và tình huống truyện; chỉ chọn thông tin cần thiết.</li><li><b>Tương đồng nội dung:</b> đề tài, tư tưởng, cảm hứng, nhân vật, số phận và thông điệp.</li><li><b>Tương đồng nghệ thuật:</b> tình huống, cốt truyện, kết cấu, xây dựng nhân vật, ngôi kể, điểm nhìn, giọng điệu và ngôn ngữ.</li><li><b>Khác biệt:</b> cách lựa chọn đề tài, xây dựng nhân vật, miêu tả tâm lí, tổ chức sự kiện và lựa chọn chi tiết nghệ thuật.</li><li><b>Lí giải:</b> căn cứ vào bối cảnh lịch sử – xã hội, trải nghiệm, tư tưởng và phong cách tác giả; tránh suy đoán thiếu căn cứ.</li><li><b>Đánh giá:</b> khẳng định giá trị nội dung, nghệ thuật và đóng góp riêng của từng tác phẩm.</li></ol>
+    <h4>III. Kết bài</h4><ul><li>Khái quát điểm tương đồng, khác biệt tiêu biểu.</li><li>Khẳng định giá trị và nêu cảm nhận phù hợp.</li></ul>
+    <div class="outline-note"><b>Cách triển khai một luận điểm:</b> Nêu điểm chung → dẫn chứng tác phẩm 1 và phân tích → dẫn chứng tác phẩm 2 và phân tích → nhận xét ý nghĩa điểm gặp gỡ.</div>
+   </article>
+  </div>
+  <div class="outline-reminder"><b>Lưu ý khi viết bài so sánh:</b> Không biến bài viết thành hai bài phân tích riêng biệt; cần đặt hai tác phẩm trong quan hệ đối chiếu. Dẫn chứng phải chính xác, tiêu biểu và được phân tích tác dụng, không chỉ liệt kê điểm giống – khác. Các khung trên là tài liệu tham khảo, cần điều chỉnh theo yêu cầu cụ thể của đề.</div>
+ </section>
+
+ <section class="section" id="authors">
+  <div class="section-head"><div><div class="eyebrow">DẤU ẤN SÁNG TẠO</div><h2>Gặp gỡ tác giả</h2><div class="sub">Một số tác giả tiêu biểu có tác phẩm trong thư viện.</div></div></div>
+  <div class="knowledge-list">
+   <article class="knowledge"><h3>Nguyễn Du</h3><p>Đại thi hào dân tộc, tác giả Truyện Kiều.</p></article>
+   <article class="knowledge"><h3>Bà Huyện Thanh Quan</h3><p>Nữ thi sĩ nổi bật với giọng thơ trang nhã, hoài cổ.</p></article>
+   <article class="knowledge"><h3>Nam Cao</h3><p>Nhà văn hiện thực với sự quan tâm sâu sắc đến người nông dân và người trí thức nghèo.</p></article>
+  </div>
+ </section>
+ <section class="section" id="saved">
+  <div class="section-head"><div><div class="eyebrow">DẤU TRANG CỦA BẠN</div><h2>Tác phẩm đã lưu</h2><div class="sub">Những tác phẩm bạn đánh dấu sẽ xuất hiện tại đây trên thiết bị này.</div></div></div>
+  <div class="grid" id="savedGrid"><div class="empty">Bạn chưa lưu tác phẩm nào. Hãy chọn biểu tượng dấu trang ở một tác phẩm nhé.</div></div>
+ </section>
+</main>
+<footer class="footer"><div class="shell footer-inner"><div><div class="brand" style="color:white"><span class="brand-mark" style="background:#f1dfc5;color:#172b3a">V.</span> GÓC VĂN</div><p>Không gian học tập và tham khảo Ngữ văn, được xây dựng vì mục đích giáo dục phi thương mại.</p><p><b>Người thực hiện:</b> 2.3579</p></div><div><strong>Góc Văn · Phiên bản 1.4</strong><p>Nội dung giới thiệu, tóm tắt và dàn ý do website biên soạn; thông tin tác phẩm được tổng hợp nhằm hỗ trợ việc học.</p><p>Tên tác phẩm, nhân vật và nội dung thuộc quyền của tác giả/chủ sở hữu tương ứng. Website không tự nhận quyền sở hữu đối với các tác phẩm đó.</p><p>Không đăng tải toàn văn tác phẩm còn bản quyền khi chưa được cho phép. Nếu sử dụng trích dẫn, cần ghi rõ tác giả, nguồn và chỉ trích dẫn trong phạm vi phù hợp quy định.</p><p>Nếu là chủ sở hữu quyền và phát hiện nội dung cần điều chỉnh, vui lòng liên hệ người quản trị website.</p><small>© 2026 Góc Văn · Phục vụ học tập, không đại diện cho Nhà xuất bản Giáo dục Việt Nam.</small></div></div></footer>
+<div class="overlay" id="readerOverlay" role="dialog" aria-modal="true" aria-labelledby="readerTitle"><div class="modal"><div class="modalhead"><div><div class="eyebrow">KHÔNG GIAN ĐỌC</div><h2 id="readerTitle">Tên tác phẩm</h2></div><button class="close" data-close aria-label="Đóng">×</button></div><div class="modalcontent" id="readerContent"></div></div></div>
+<div class="overlay" id="lessonOverlay" role="dialog" aria-modal="true"><div class="modal"><div class="modalhead"><div><div class="eyebrow">GÓC KIẾN THỨC</div><h2 id="lessonTitle">Bài học</h2></div><button class="close" data-close>×</button></div><div class="modalcontent" id="lessonContent"></div></div></div>
+
+<button class="event-fab" id="eventFab" aria-label="Mở sự kiện so sánh bốn thể loại">
+ <span class="event-star">✦</span><span><small>SỰ KIỆN HỌC TẬP</small>So sánh 4 thể loại</span>
+</button>
+<div class="overlay" id="eventOverlay" role="dialog" aria-modal="true" aria-labelledby="eventTitle">
+ <div class="modal event-modal">
+  <div class="modalhead">
+   <div><div class="eyebrow">GÓC VĂN · CHUYÊN ĐỀ ĐẶC BIỆT</div><h2 id="eventTitle">Bản đồ 4 thể loại văn học</h2></div>
+   <button class="close" data-close aria-label="Đóng">×</button>
+  </div>
+  <div class="event-intro">
+   <div class="eyebrow">SỰ KIỆN TẠM THỜI · GÓC ÔN TẬP</div>
+   <h2>Bốn thể loại – bốn cách nhìn cuộc sống</h2>
+   <p>Đặt tiểu thuyết, thơ ca, văn bản nghị luận và truyện truyền kì cạnh nhau để nhận ra điểm khác biệt trong cách phản ánh hiện thực, tổ chức tác phẩm và sử dụng ngôn từ.</p>
+  </div>
+  <div class="compare-wrap">
+   <div class="compare-scroll">
+    <table class="compare-table">
+     <thead><tr><th>Tiêu chí</th><th>Tiểu thuyết</th><th>Thơ ca</th><th>Văn bản nghị luận</th><th>Truyện truyền kì</th></tr></thead>
+     <tbody>
+      <tr><td>Khái niệm & bản chất</td><td>Tự sự văn xuôi cỡ lớn; phản ánh bức tranh xã hội rộng lớn và đời tư cá nhân.</td><td>Trữ tình nghệ thuật ngôn từ; thổ lộ tình cảm mãnh liệt đã được tự ý thức.</td><td>Trình bày trực tiếp quan điểm, tư tưởng nhằm thuyết phục người đọc/nghe.</td><td>Tự sự trung đại; dùng yếu tố kì ảo, hoang đường để phản ánh hiện thực.</td></tr>
+      <tr><td>Phương thức phản ánh</td><td>Nhìn từ góc độ đời tư và kinh nghiệm cá nhân; xem hiện thực là cái đang diễn ra.</td><td>Bộc lộ trực tiếp thế giới nội cảm của cái tôi trữ tình trước hiện thực cuộc sống.</td><td>Sử dụng hệ thống lập luận, lí lẽ sắc bén và dẫn chứng thực tế xác thực.</td><td>Kết hợp linh hoạt giữa yếu tố Kì (kì ảo, hoang đường) và yếu tố Thực (đời thường).</td></tr>
+      <tr><td>Thế giới nhân vật</td><td>“Con người nếm trải”, tâm lí phức tạp, đa chiều, chịu tác động từ hoàn cảnh.</td><td>Nhân vật trữ tình (chủ thể bày tỏ cảm xúc, không nhất thiết là tác giả).</td><td>Không xây dựng hình tượng nhân vật; phát ngôn trực tiếp từ tác giả/giọng nghị luận.</td><td>Đa dạng: thần tiên, người trần, yêu quái; nhân vật người trần thường có nét kì lạ.</td></tr>
+      <tr><td>Cốt truyện / thi luật</td><td>Cốt truyện phức tạp (đơn/đa tuyến, kịch tính/trữ tình); kết cấu mở linh hoạt.</td><td>Tổ chức theo thi luật, phối vần điệu, nhịp, thanh; hoặc thơ tự do phóng khoáng.</td><td>Cấu trúc logic: Luận đề → Luận điểm → Luận cứ/dẫn chứng (tổng – phân – hợp).</td><td>Cốt truyện tuyến tính có quan hệ nhân quả, mượn tích dân gian hoặc dã sử.</td></tr>
+      <tr><td>Ngôn từ & giọng điệu</td><td>Văn xuôi đời thường, đa giọng điệu, cá thể hóa cao độ, đan xen đa thanh.</td><td>Súc tích, giàu hình ảnh, nhãn tự, giàu nhạc tính và khả năng gợi cảm.</td><td>Chính xác, sắc bén, chặt chẽ, giàu tính tranh luận và thuyết phục cao.</td><td>Chữ Hán bác học, kết hợp văn xuôi, văn biền ngẫu, thơ ca và lời bình.</td></tr>
+      <tr><td>Đặc trưng nổi bật</td><td>Tính văn xuôi không thi vị hóa; khám phá cuộc sống bên trong con người.</td><td>Cảm xúc dồn nén, tính cá thể hóa cao, nhịp điệu và khoảng trống liên tưởng.</td><td>Tính thuyết phục của lập luận, tính đúng đắn và giá trị tư tưởng xã hội.</td><td>Dùng yếu tố kì ảo để minh oan, giải tỏa xung đột và thể hiện khát vọng công lý.</td></tr>
+     </tbody>
+    </table>
+   </div>
+   <div class="compare-note"><b>Mẹo ghi nhớ:</b> Tiểu thuyết – kể một thế giới rộng; Thơ ca – bộc lộ thế giới nội cảm; Nghị luận – thuyết phục bằng lập luận; Truyền kì – đan xen cái Kì và cái Thực. Bảng được biên soạn theo tài liệu “Tổng hợp đặc trưng 4 thể loại văn học” bạn gửi, đặc biệt là bảng tổng hợp ở trang 3.</div>
+   <div class="event-close-row">
+    <label><input type="checkbox" id="hideEventToday"> Không tự mở lại trong phiên trình duyệt này</label>
+    <button type="button" id="closeEvent">Đã hiểu · Đóng</button>
+   </div>
+  </div>
+ </div>
+</div>
+
+
+<button class="exam-fab" id="examFab" aria-label="Hướng dẫn ôn thi cuối kì I">📝 <span><small>GỢI Ý ÔN TẬP</small>Ôn thi cuối kì I</span></button>
+<div class="overlay" id="examOverlay" role="dialog" aria-modal="true" aria-labelledby="examTitle">
+ <div class="modal exam-modal">
+  <div class="modalhead"><div><div class="eyebrow">GÓC VĂN · CẨM NANG ÔN TẬP</div><h2 id="examTitle">Hướng dẫn ôn thi cuối học kỳ I</h2></div><button class="close" data-close aria-label="Đóng">×</button></div>
+  <div class="exam-banner"><div class="eyebrow">NGỮ VĂN 12</div><h2>Nắm cấu trúc đề – ôn đúng trọng tâm</h2><p>Tóm lược theo file hướng dẫn kiểm tra cuối học kỳ I bạn cung cấp.</p></div>
+  <div class="exam-body">
+   <div class="exam-stats"><div class="exam-stat"><b>90 phút</b><span>Thời gian làm bài</span></div><div class="exam-stat"><b>10 điểm</b><span>Tổng điểm</span></div><div class="exam-stat"><b>Tự luận</b><span>Làm trên giấy</span></div></div>
+   <div class="exam-block"><h3>1. Phạm vi ôn tập</h3><p>Phạm vi kiểm tra: <b>Bài 1, Bài 2, Bài 3, Bài 4</b>.</p><p><b>Đọc hiểu (ngữ liệu ngoài SGK):</b> văn bản nghị luận; tiểu thuyết hiện đại; thơ trữ tình hiện đại; truyện truyền kì.</p><p><b>Phần viết:</b></p><ul><li>Nghị luận so sánh, đánh giá hai tác phẩm truyện.</li><li>Nghị luận so sánh, đánh giá hai tác phẩm thơ.</li><li>Nghị luận về vấn đề liên quan đến tuổi trẻ, những hoài bão và ước mơ.</li></ul></div>
+   <div class="exam-grid">
+    <div class="exam-block"><h3>2. Đọc hiểu · 5,0 điểm</h3><table class="exam-table"><tr><th>Câu</th><th>Mức độ</th><th>Điểm</th></tr><tr><td>1–2</td><td>Nhận biết</td><td>1,5</td></tr><tr><td>3–4</td><td>Thông hiểu</td><td>2,5</td></tr><tr><td>5</td><td>Vận dụng</td><td>1,0</td></tr></table><p>Luyện nhận diện đặc điểm thể loại, nắm nội dung, phân tích tác dụng chi tiết/nghệ thuật và đưa ra nhận xét có căn cứ.</p></div>
+    <div class="exam-block"><h3>3. Viết · 5,0 điểm</h3><table class="exam-table"><tr><th>Tiêu chí</th><th>Điểm</th></tr><tr><td>Cấu trúc bài văn</td><td>0,5</td></tr><tr><td>Xác định vấn đề</td><td>0,5</td></tr><tr><td>Triển khai vấn đề</td><td>3,0</td></tr><tr><td>Chính tả, ngữ pháp</td><td>0,5</td></tr><tr><td>Sáng tạo</td><td>0,5</td></tr></table></div>
+   </div>
+   <div class="exam-block"><h3>4. Gợi ý phân bổ 90 phút khi luyện đề</h3><p><b>Đây là gợi ý tự luyện, không phải quy định trong file:</b></p><ul><li>20–25 phút: đọc hiểu, đọc kĩ ngữ liệu và trả lời đủ 5 câu.</li><li>60–65 phút: lập dàn ý nhanh và triển khai bài viết.</li><li>Khoảng 5 phút: rà soát bố cục, diễn đạt, chính tả và lỗi bỏ sót.</li></ul></div>
+   <div class="exam-grid"><div class="exam-block"><h3>5. Checklist đọc hiểu</h3><ul><li>Nhận diện đặc trưng bốn kiểu văn bản.</li><li>Luyện với ngữ liệu mới ngoài SGK.</li><li>Phân tích tác dụng nghệ thuật gắn với nội dung.</li><li>Trả lời đúng yêu cầu, tránh kể lại dài dòng.</li></ul></div><div class="exam-block"><h3>6. Checklist phần viết</h3><ul><li>Ôn bố cục bài so sánh hai truyện.</li><li>Ôn bố cục bài so sánh hai bài thơ.</li><li>Chuẩn bị luận điểm cho vấn đề tuổi trẻ, hoài bão, ước mơ.</li><li>Luyện viết đủ mở bài, thân bài, kết bài trong thời gian giới hạn.</li></ul></div></div>
+   <div class="exam-note"><b>Lưu ý nguồn:</b> Phạm vi, thời gian, hình thức và thang điểm được lấy từ file bạn gửi. Checklist và phân bổ thời gian là gợi ý ôn tập bổ sung, không phải yêu cầu chính thức trong file.</div>
+  </div>
+ </div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+<script>
+const works=[
+{id:"nam-quoc-son-ha",title:"Nam quốc sơn hà",author:"Tương truyền: Lý Thường Kiệt",genre:"Thơ",period:"Trung đại",year:"Thế kỉ XI",color:"linear-gradient(135deg,#23465b,#597e83)",tag:"Thơ trung đại",desc:"Bài thơ khẳng định chủ quyền và ý chí độc lập của dân tộc.",summary:"Tác phẩm thường được xem là bản tuyên ngôn độc lập đầu tiên của dân tộc Việt Nam. Giọng thơ đanh thép, hàm súc, thể hiện ý thức chủ quyền lãnh thổ.",body:"NAM QUỐC SƠN HÀ\n\nNam quốc sơn hà Nam đế cư\nTiệt nhiên định phận tại thiên thư\nNhư hà nghịch lỗ lai xâm phạm\nNhữ đẳng hành khan thủ bại hư\n\nBản dịch nghĩa khái quát:\nSông núi nước Nam là nơi vua Nam ở,\nRanh giới ấy đã được định rõ trong sách trời.\nCớ sao kẻ thù lại dám đến xâm phạm?\nChúng bay nhất định sẽ phải nhận lấy thất bại.\n\nGợi ý đọc hiểu:\n- Chú ý giọng điệu khẳng định, mạnh mẽ.\n- Hai câu đầu xác lập chủ quyền; hai câu sau thể hiện thái độ kiên quyết trước hành vi xâm lược.",rights:"Tác phẩm trung đại thuộc phạm vi công cộng; phần diễn giải là nội dung biên soạn."},
+{id:"qua-deo-ngang",title:"Qua Đèo Ngang",author:"Bà Huyện Thanh Quan",genre:"Thơ",period:"Trung đại",year:"Thế kỉ XIX",color:"linear-gradient(135deg,#586b54,#b18d63)",tag:"Thơ thất ngôn bát cú",desc:"Bức tranh Đèo Ngang và nỗi niềm cô đơn, hoài cổ của thi nhân.",summary:"Tác phẩm kết hợp bút pháp tả cảnh ngụ tình với ngôn ngữ trang nhã, gợi nỗi nhớ nước thương nhà và tâm trạng cô đơn trước không gian rộng lớn.",body:"QUA ĐÈO NGANG\n\nBước tới Đèo Ngang bóng xế tà,\nCỏ cây chen đá, lá chen hoa.\nLom khom dưới núi, tiều vài chú,\nLác đác bên sông, chợ mấy nhà.\nNhớ nước đau lòng con quốc quốc,\nThương nhà mỏi miệng cái gia gia.\nDừng chân đứng lại trời, non, nước,\nMột mảnh tình riêng, ta với ta.\n\nGợi ý đọc hiểu:\n- Bốn câu đầu dựng cảnh thiên nhiên và sự sống thưa vắng.\n- Bốn câu cuối chuyển từ cảnh sang tình, làm nổi bật nỗi niềm riêng.\n- Chú ý phép đối, từ láy và nghệ thuật tả cảnh ngụ tình.",rights:"Tác phẩm thuộc phạm vi công cộng."},
+{id:"chi-pheo",title:"Chí Phèo",author:"Nam Cao",genre:"Truyện ngắn",period:"Hiện đại",year:"1941",color:"linear-gradient(135deg,#593b36,#a76c50)",tag:"Truyện ngắn hiện thực",desc:"Bi kịch của người nông dân bị cự tuyệt quyền làm người.",summary:"Truyện khắc họa quá trình tha hóa và khát vọng được trở về làm người lương thiện của Chí Phèo, đồng thời phơi bày sự tàn bạo của xã hội thực dân nửa phong kiến.",body:"CHÍ PHÈO — HỒ SƠ ĐỌC TÁC PHẨM\n\nTác giả: Nam Cao.\nThể loại: Truyện ngắn.\n\nKhái quát nội dung:\nTác phẩm kể về Chí Phèo, một người nông dân bị đẩy vào con đường lưu manh hóa. Cuộc gặp gỡ với Thị Nở đánh thức khát vọng sống lương thiện, nhưng định kiến xã hội và cánh cửa trở về cộng đồng bị khép lại đã đẩy nhân vật vào bi kịch.\n\nGợi ý đọc hiểu:\n1. Tình huống truyện: quá trình thức tỉnh và bị cự tuyệt quyền làm người.\n2. Nhân vật: chú ý diễn biến tâm trạng trước và sau khi gặp Thị Nở.\n3. Nghệ thuật: ngôn ngữ gần lời ăn tiếng nói, trần thuật linh hoạt, miêu tả tâm lí sắc sảo.\n\nLưu ý: Đây là phần giới thiệu và hướng dẫn đọc, không phải toàn văn truyện.",rights:"Tác phẩm còn bản quyền. Phiên bản mẫu chỉ sử dụng giới thiệu và tóm tắt do website tự biên soạn."},
+{id:"truyen-kieu",title:"Truyện Kiều",author:"Nguyễn Du",genre:"Tiểu thuyết",period:"Trung đại",year:"Đầu thế kỉ XIX",color:"linear-gradient(135deg,#6a4b37,#bd9867)",tag:"Truyện thơ Nôm",desc:"Kiệt tác về thân phận con người, tình yêu và khát vọng công lí.",summary:"Tác phẩm truyện thơ Nôm viết bằng thể lục bát, phản ánh xã hội phong kiến và thể hiện giá trị nhân đạo sâu sắc qua số phận Thúy Kiều.",body:"TRUYỆN KIỀU — HỒ SƠ ĐỌC TÁC PHẨM\n\nTác giả: Nguyễn Du.\nThể loại: Truyện thơ Nôm, viết bằng thể lục bát.\n\nNhững phương diện cần khám phá:\n- Giá trị hiện thực: bức tranh xã hội với thế lực đồng tiền và cường quyền.\n- Giá trị nhân đạo: sự cảm thương đối với con người, trân trọng tài năng và khát vọng hạnh phúc.\n- Nghệ thuật: ngôn ngữ thơ Nôm điêu luyện, miêu tả nội tâm tinh tế, nghệ thuật xây dựng nhân vật đặc sắc.\n\nCâu hỏi đọc hiểu:\nVì sao có thể xem tiếng nói thương người là một giá trị nổi bật của tác phẩm?",rights:"Tác phẩm thuộc phạm vi công cộng; nội dung giới thiệu do website biên soạn."},
+{id:"chuyen-nguoi-con-gai-nam-xuong",title:"Chuyện người con gái Nam Xương",author:"Nguyễn Dữ",genre:"Truyền kì",period:"Trung đại",year:"Thế kỉ XVI",color:"linear-gradient(135deg,#34495b,#718b9a)",tag:"Truyện truyền kì",desc:"Số phận Vũ Nương và tiếng nói về phẩm giá người phụ nữ.",summary:"Tác phẩm kết hợp yếu tố hiện thực và kì ảo để thể hiện bi kịch gia đình, chiến tranh và khát vọng công bằng cho người phụ nữ.",body:"CHUYỆN NGƯỜI CON GÁI NAM XƯƠNG — HỒ SƠ ĐỌC\n\nTác giả: Nguyễn Dữ.\nThể loại: Truyện truyền kì.\n\nKhái quát:\nVũ Nương là người phụ nữ có phẩm hạnh nhưng phải chịu nỗi oan khuất do sự hồ đồ, ghen tuông và bất bình đẳng trong gia đình. Yếu tố kì ảo ở phần cuối mở ra một thế giới khác, đồng thời nhấn mạnh khoảng cách giữa ước mơ công lí và hiện thực.\n\nĐặc trưng thể loại cần chú ý:\n- Có sự đan xen giữa yếu tố thực và yếu tố kì ảo.\n- Nhân vật, sự kiện thường gắn với những vấn đề xã hội, đạo đức.\n- Yếu tố hoang đường góp phần thể hiện tư tưởng và thái độ của tác giả.\n\nCâu hỏi: Chi tiết chiếc bóng giữ vai trò gì trong việc tạo nên bi kịch?",rights:"Tác phẩm trung đại thuộc phạm vi công cộng; phần hướng dẫn do website biên soạn."},
+{id:"tuyen-ngon-doc-lap",title:"Tuyên ngôn Độc lập",author:"Hồ Chí Minh",genre:"Nghị luận",period:"Hiện đại",year:"1945",color:"linear-gradient(135deg,#34574d,#73947d)",tag:"Văn chính luận",desc:"Văn kiện lịch sử khẳng định quyền độc lập, tự do của dân tộc.",summary:"Văn bản có lập luận chặt chẽ, lí lẽ xác đáng, dẫn chứng tiêu biểu và giọng văn hùng hồn; kết hợp giá trị lịch sử với giá trị văn học.",body:"TUYÊN NGÔN ĐỘC LẬP — HỒ SƠ ĐỌC\n\nTác giả: Hồ Chí Minh.\nThể loại: Văn chính luận.\n\nCác phương diện đọc hiểu:\n- Luận đề: khẳng định quyền độc lập, tự do của dân tộc Việt Nam.\n- Hệ thống luận điểm: cơ sở pháp lí, cơ sở thực tiễn và lời tuyên bố độc lập.\n- Lí lẽ, bằng chứng: sử dụng những nguyên lí phổ quát và dẫn chứng lịch sử cụ thể.\n- Nghệ thuật: lập luận sắc bén, kết cấu chặt chẽ, ngôn ngữ chính xác, giọng điệu hùng hồn.\n\nLưu ý: Đây là hồ sơ giới thiệu, không phải toàn văn văn kiện.",rights:"Văn bản có tình trạng quyền sử dụng cần được kiểm tra theo mục đích và quy định áp dụng; bản mẫu chỉ trình bày thông tin và tóm tắt."},
+{id:"ai-da-dat-ten-cho-dong-song",title:"Ai đã đặt tên cho dòng sông?",author:"Hoàng Phủ Ngọc Tường",genre:"Kí",period:"Hiện đại",year:"1981",color:"linear-gradient(135deg,#31556b,#72a1a2)",tag:"Bút kí",desc:"Dòng sông Hương qua cảm nhận giàu tri thức và chất thơ.",summary:"Tác phẩm thể hiện cái tôi tài hoa, uyên bác của người viết; kết hợp tri thức địa lí, lịch sử, văn hóa với cảm xúc trữ tình.",body:"AI ĐÃ ĐẶT TÊN CHO DÒNG SÔNG? — HỒ SƠ ĐỌC\n\nTác giả: Hoàng Phủ Ngọc Tường.\nThể loại: Bút kí.\n\nHướng tiếp cận:\n- Hình tượng trung tâm: sông Hương trong mối quan hệ với thiên nhiên, lịch sử và văn hóa Huế.\n- Cái tôi tác giả: giàu hiểu biết, tinh tế, tài hoa và tha thiết với quê hương.\n- Nghệ thuật: liên tưởng phong phú, ngôn ngữ giàu hình ảnh, kết hợp chất trí tuệ và chất trữ tình.\n\nCâu hỏi: Những tri thức văn hóa, lịch sử góp phần làm sâu sắc hình tượng dòng sông như thế nào?",rights:"Tác phẩm còn bản quyền. Phiên bản mẫu chỉ có giới thiệu và tóm tắt tự biên soạn."},
+{id:"dong-chi",title:"Đồng chí",author:"Chính Hữu",genre:"Thơ",period:"Hiện đại",year:"1948",color:"linear-gradient(135deg,#495b55,#9b9a76)",tag:"Thơ kháng chiến",desc:"Tình đồng đội nảy nở từ những người lính cùng cảnh ngộ.",summary:"Bài thơ khắc họa vẻ đẹp bình dị, chân thực của người lính thời kháng chiến chống Pháp và sức mạnh của tình đồng chí.",body:"ĐỒNG CHÍ — HỒ SƠ ĐỌC TÁC PHẨM\n\nTác giả: Chính Hữu.\nThể loại: Thơ tự do.\n\nMạch cảm xúc:\n- Cơ sở hình thành tình đồng chí từ sự tương đồng về cảnh ngộ và lí tưởng.\n- Những biểu hiện cụ thể của tình đồng chí trong đời sống chiến đấu gian khổ.\n- Hình ảnh kết thúc giàu sức gợi, kết hợp hiện thực và chất thơ.\n\nĐặc sắc nghệ thuật:\nNgôn ngữ cô đọng, hình ảnh chân thực, giọng thơ thủ thỉ và kết cấu phát triển tự nhiên từ tình cảm riêng đến tình đồng đội.\n\nCâu hỏi: Những chi tiết đời thường đã góp phần làm nổi bật vẻ đẹp người lính như thế nào?",rights:"Tác phẩm còn bản quyền. Phiên bản mẫu chỉ sử dụng thông tin, tóm tắt và hướng dẫn đọc."}
+];
+
+// Bổ sung thư viện theo SGK Ngữ văn 12 – bộ Kết nối tri thức (tập 1 và tập 2).
+// Nội dung dưới đây là giới thiệu/tóm lược và gợi ý đọc do Góc Văn biên soạn,
+// không sao chép toàn văn các tác phẩm còn bản quyền.
+const sgkWorks=[
+["xuan-toc-do-cuu-quoc","Xuân Tóc Đỏ cứu quốc","Vũ Trọng Phụng","Tiểu thuyết","Hiện đại","1936","Tiểu thuyết trào phúng","Trích đoạn cho thấy tài nghệ trào phúng của Vũ Trọng Phụng khi dựng nên một nhân vật cơ hội được tung hô như người hùng.","Chú ý tình huống trào phúng, cách xây dựng nhân vật, lời người kể chuyện và giọng điệu mỉa mai.","Tác phẩm còn bản quyền; website chỉ giới thiệu và hướng dẫn đọc."],
+["mua-la-rung-trong-vuon","Mùa lá rụng trong vườn","Ma Văn Kháng","Tiểu thuyết","Hiện đại","1985","Tiểu thuyết gia đình","Tác phẩm đặt ra những suy ngẫm về nếp nhà, sự thay đổi của đời sống và cách các thế hệ ứng xử trước biến động.","Chú ý xung đột gia đình, tính cách nhân vật và những giá trị truyền thống được thử thách.","Tác phẩm còn bản quyền; website chỉ giới thiệu và hướng dẫn đọc."],
+["tren-xuong-cuu-nan","Trên xuồng cứu nạn","Yann Martel","Tiểu thuyết","Đương đại","2001","Trích Cuộc đời của Pi","Đoạn trích đặt con người vào hoàn cảnh sinh tồn đặc biệt, gợi suy nghĩ về ý chí, niềm tin và bản năng sống.","Chú ý điểm nhìn, diễn biến tâm lí, chi tiết miêu tả và cách tạo căng thẳng.","Tác phẩm còn bản quyền; website chỉ giới thiệu và hướng dẫn đọc."],
+["cam-hoai","Cảm hoài","Đặng Dung","Thơ","Trung đại","Thế kỉ XV","Thơ trung đại","Bài thơ thể hiện nỗi niềm của người anh hùng trước thời cuộc, ý thức trách nhiệm và khát vọng lập công danh.","Chú ý cảm hứng bi tráng, hình ảnh biểu tượng và giọng thơ hào sảng xen nỗi ngậm ngùi.","Tác phẩm trung đại; phần giới thiệu do website biên soạn."],
+["tay-tien","Tây Tiến","Quang Dũng","Thơ","Hiện đại","1948","Thơ kháng chiến","Bài thơ khắc họa thiên nhiên miền Tây và vẻ đẹp người lính Tây Tiến vừa hào hoa vừa bi tráng.","Phân tích sự kết hợp giữa bút pháp lãng mạn và hiện thực, hình ảnh giàu sức gợi, nhịp điệu và giọng thơ.","Tác phẩm còn bản quyền; website chỉ giới thiệu và hướng dẫn đọc."],
+["dan-ghi-ta-cua-lor-ca","Đàn ghi-ta của Lor-ca","Thanh Thảo","Thơ","Hiện đại","1985","Thơ tượng trưng","Bài thơ tưởng niệm người nghệ sĩ Lor-ca, gợi suy tư về tự do sáng tạo, cái đẹp và số phận nghệ thuật.","Chú ý hình ảnh biểu tượng, yếu tố siêu thực, nhạc tính và mạch liên tưởng.","Tác phẩm còn bản quyền; website chỉ giới thiệu và hướng dẫn đọc."],
+["bai-tho-so-28","Bài thơ số 28","Ra-bin-đra-nát Ta-go","Thơ","Hiện đại","Thế kỉ XX","Thơ trữ tình","Bài thơ khám phá những cung bậc tinh tế của tình yêu và khát vọng thấu hiểu giữa hai tâm hồn.","Chú ý hình ảnh giàu tính biểu tượng, giọng điệu tâm tình và cách diễn đạt triết lí.","Tác phẩm còn bản quyền; website chỉ giới thiệu và hướng dẫn đọc."],
+["nhin-ve-von-van-hoa-dan-toc","Nhìn về vốn văn hóa dân tộc","Trần Đình Hượu","Nghị luận","Hiện đại","1990","Nghị luận văn hóa","Văn bản bàn về những nét đặc sắc và đặc điểm của vốn văn hóa dân tộc Việt Nam bằng cách lập luận giàu suy tư.","Xác định luận đề, luận điểm, lí lẽ, dẫn chứng và thái độ của người viết.","Tác phẩm còn bản quyền; website chỉ giới thiệu và hướng dẫn đọc."],
+["nang-luc-sang-tao","Năng lực sáng tạo","Phan Đình Diệu","Nghị luận","Hiện đại","Đương đại","Nghị luận xã hội","Văn bản gợi mở vai trò của tư duy sáng tạo và những điều kiện để phát huy năng lực sáng tạo.","Theo dõi cách giải thích khái niệm, triển khai luận điểm và liên hệ thực tiễn.","Tác phẩm còn bản quyền; website chỉ giới thiệu và hướng dẫn đọc."],
+["may-y-nghi-ve-tho","Mấy ý nghĩ về thơ","Nguyễn Đình Thi","Nghị luận","Hiện đại","1949","Tiểu luận văn học","Văn bản trình bày những suy nghĩ về bản chất, sức gợi và cách cảm nhận thơ ca.","Chú ý luận điểm về thơ, cách dùng hình ảnh và sự kết hợp giữa lí lẽ với cảm xúc.","Tác phẩm còn bản quyền; website chỉ giới thiệu và hướng dẫn đọc."],
+["hai-khau-linh-tu","Hải khẩu linh từ (Đền thiêng cửa bể)","Đoàn Thị Điểm","Truyền kì","Trung đại","Thế kỉ XVIII","Truyện truyền kì","Tác phẩm kết hợp chuyện kể và yếu tố kì ảo, gợi suy ngẫm về con người, đạo lí và quan niệm công lí.","Nhận diện không gian, nhân vật, chi tiết kì ảo và ý nghĩa của chúng đối với chủ đề.","Tác phẩm trung đại; phần giới thiệu do website biên soạn."],
+["muoi-cua-rung","Muối của rừng","Nguyễn Huy Thiệp","Truyện ngắn","Hiện đại","1986","Truyện ngắn","Truyện đặt con người trước thiên nhiên hoang dã, từ đó gợi suy ngẫm về lòng trắc ẩn và mối quan hệ giữa con người với muôn loài.","Chú ý sự thay đổi trong nhận thức nhân vật, biểu tượng thiên nhiên và kết thúc truyện.","Tác phẩm còn bản quyền; website chỉ giới thiệu và hướng dẫn đọc."],
+["nhan-vat-quan-trong","Nhân vật quan trọng","Nikolai Gogol","Hài kịch","Hiện đại","1836","Hài kịch","Vở hài kịch khai thác thói háo danh, nỗi sợ quyền lực và sự giả dối trong bộ máy quan chức.","Phân tích tình huống nhầm lẫn, xung đột, hành động kịch và tiếng cười châm biếm.","Tác phẩm thuộc phạm vi công cộng; phần giới thiệu do website biên soạn."],
+["giau-cua","Giấu của","Lộng Chương","Hài kịch","Hiện đại","Thế kỉ XX","Hài kịch","Tác phẩm tạo tiếng cười từ thói tham lam, tính toán và những ứng xử đáng phê phán trong đời sống.","Chú ý mâu thuẫn kịch, lời thoại, hành động và cách tạo tiếng cười.","Tác phẩm còn bản quyền; website chỉ giới thiệu và hướng dẫn đọc."],
+["mo-chieu-toi","Mộ (Chiều tối)","Hồ Chí Minh","Thơ","Hiện đại","1942","Thơ trữ tình","Bài thơ ghi lại bức tranh chiều nơi núi rừng và sự vận động từ cảnh buồn vắng đến hơi ấm cuộc sống.","Chú ý sự chuyển dịch của hình ảnh, mạch cảm xúc, bút pháp cổ điển và tinh thần hiện đại.","Tác phẩm còn bản quyền; website chỉ giới thiệu và hướng dẫn đọc."],
+["nguyen-tieu","Nguyên tiêu (Rằm tháng Giêng)","Hồ Chí Minh","Thơ","Hiện đại","1948","Thơ trữ tình","Bài thơ khắc họa vẻ đẹp đêm rằm trên sông nước và phong thái ung dung, lạc quan của người chiến sĩ.","Phân tích không gian, ánh trăng, chất cổ điển, tinh thần thời đại và sự hòa hợp giữa thi sĩ với chiến sĩ.","Tác phẩm còn bản quyền; website chỉ giới thiệu và hướng dẫn đọc."],
+["nhung-tro-lo-va-ren","Những trò lố hay là Va-ren và Phan Bội Châu","Nguyễn Ái Quốc","Truyện ngắn","Hiện đại","1925","Truyện châm biếm","Tác phẩm dùng nghệ thuật tương phản và giọng điệu trào phúng để phơi bày bản chất giả dối của Va-ren, đồng thời đề cao khí phách Phan Bội Châu.","Chú ý nghệ thuật đối lập, lời bình, giọng kể và thái độ của tác giả.","Tác phẩm còn bản quyền; website chỉ giới thiệu và hướng dẫn đọc."],
+["vong-nguyet","Vọng nguyệt (Ngắm trăng)","Hồ Chí Minh","Thơ","Hiện đại","1942","Thơ tứ tuyệt","Bài thơ thể hiện tình yêu thiên nhiên và phong thái ung dung, tự do trong hoàn cảnh tù đày.","Chú ý cấu tứ, phép đối, hình ảnh trăng và mối giao cảm giữa con người với thiên nhiên.","Tác phẩm còn bản quyền; website chỉ giới thiệu và hướng dẫn đọc."],
+["canh-khuya","Cảnh khuya","Hồ Chí Minh","Thơ","Hiện đại","1947","Thơ trữ tình","Bài thơ kết hợp vẻ đẹp thiên nhiên đêm khuya với nỗi lo việc nước của người chiến sĩ cách mạng.","Chú ý âm thanh, hình ảnh, phép so sánh và sự vận động từ cảnh thiên nhiên đến tâm trạng.","Tác phẩm còn bản quyền; website chỉ giới thiệu và hướng dẫn đọc."],
+["nghe-thuat-bam-thit-ga","Nghệ thuật băm thịt gà","Ngô Tất Tố","Kí","Hiện đại","1931","Phóng sự / kí","Văn bản phản ánh hủ tục và những bất công trong sinh hoạt làng xã bằng cái nhìn sắc sảo, giàu tính phê phán.","Phân biệt sự việc, chi tiết thực tế với nhận xét; chú ý giọng điệu và nghệ thuật chọn chi tiết.","Tác phẩm còn bản quyền; website chỉ giới thiệu và hướng dẫn đọc."],
+["buoc-vao-doi","Bước vào đời","Đào Duy Anh","Kí","Hiện đại","Thế kỉ XX","Văn bản kí","Văn bản gợi suy nghĩ về hành trình trưởng thành, sự chuẩn bị tri thức và trách nhiệm khi bước vào đời.","Chú ý dữ kiện, trải nghiệm, quan điểm và cách kết hợp tự sự với nghị luận.","Tác phẩm còn bản quyền; website chỉ giới thiệu và hướng dẫn đọc."],
+["pa-ra-na","Pa-ra-na","Claude Lévi-Strauss","Thông tin","Hiện đại","Thế kỉ XX","Văn bản thông tin","Văn bản cung cấp tri thức về một đối tượng văn hóa – xã hội qua dữ liệu và cách trình bày thông tin.","Kiểm tra nguồn, dữ liệu, phạm vi thông tin và mối quan hệ giữa dữ liệu với nhận định.","Tác phẩm còn bản quyền; website chỉ giới thiệu và hướng dẫn đọc."],
+["do-dung-may-tre-dan","Đồ dùng mây tre đan","Nhiều tác giả","Thông tin","Đương đại","—","Văn bản thông tin","Văn bản giới thiệu sản phẩm và giá trị của nghề thủ công mây tre đan.","Chú ý cách tổ chức dữ liệu, hình ảnh minh họa, thông tin định lượng và mục đích giới thiệu.","Nội dung giới thiệu do website biên soạn."],
+["doi-muoi","Đời muối","Mark Kurlansky","Thông tin","Hiện đại","Thế kỉ XXI","Văn bản thông tin","Văn bản khai thác câu chuyện về muối từ góc nhìn lịch sử, văn hóa và đời sống.","Theo dõi dữ kiện, ví dụ, cách triển khai thông tin và độ tin cậy của nguồn.","Tác phẩm còn bản quyền; website chỉ giới thiệu và hướng dẫn đọc."],
+["voi-vang","Vội vàng","Xuân Diệu","Thơ","Hiện đại","1938","Thơ mới","Bài thơ thể hiện tình yêu cuộc sống tha thiết, ý thức về thời gian và khát vọng tận hưởng vẻ đẹp trần thế.","Chú ý nhịp thơ sôi nổi, hình ảnh mới lạ, phép điệp và sự chuyển biến của cảm xúc.","Tác phẩm còn bản quyền; website chỉ giới thiệu và hướng dẫn đọc."],
+["tro-ve","Trở về","Ernest Hemingway","Truyện ngắn","Hiện đại","1952","Trích Ông già và biển cả","Đoạn trích gợi suy ngẫm về hành trình, nghị lực và phẩm giá con người trước thử thách.","Chú ý nhân vật, chi tiết, lời kể tiết chế và ý nghĩa biểu tượng.","Tác phẩm còn bản quyền; website chỉ giới thiệu và hướng dẫn đọc."],
+["hon-truong-ba-da-hang-thit","Hồn Trương Ba, da hàng thịt","Lưu Quang Vũ","Kịch","Hiện đại","1981","Kịch nói","Vở kịch đặt ra vấn đề về sự thống nhất giữa bên trong và bên ngoài, khát vọng sống đúng với bản thân.","Phân tích xung đột kịch, đối thoại, hành động và ý nghĩa triết lí của tình huống.","Tác phẩm còn bản quyền; website chỉ giới thiệu và hướng dẫn đọc."]
+];
+for(const [id,title,author,genre,period,year,tag,summary,guide,rights] of sgkWorks){
+  works.push({id,title,author,genre,period,year,color:"linear-gradient(135deg,#304b5b,#9a8061)",tag,desc:summary,summary,
+    body:`${title.toUpperCase()} — HỒ SƠ ĐỌC TÁC PHẨM\n\nTác giả: ${author}.\nThể loại: ${genre}.\n\nKhái quát:\n${summary}\n\nGợi ý đọc hiểu:\n${guide}\n\nLưu ý: Đây là phần giới thiệu, tóm lược và hướng dẫn đọc; không phải toàn văn tác phẩm.`,
+    rights});
+}
+
+const lessons={
+poetry:{title:"Đọc hiểu thơ",html:`<h3>1. Đặc trưng cơ bản</h3><p>Thơ là hình thức sáng tác văn học giàu cảm xúc, sử dụng ngôn ngữ cô đọng, hình ảnh, nhịp điệu và các biện pháp nghệ thuật để biểu đạt thế giới nội tâm, suy tưởng của con người.</p><h3>2. Những yếu tố cần chú ý</h3><ul><li><b>Chủ thể trữ tình:</b> người trực tiếp bộc lộ cảm xúc, suy nghĩ trong bài thơ.</li><li><b>Hình ảnh thơ:</b> hình ảnh thiên nhiên, con người, sự vật mang ý nghĩa biểu cảm.</li><li><b>Ngôn ngữ:</b> từ ngữ, giọng điệu, phép tu từ và cách tổ chức câu thơ.</li><li><b>Nhịp điệu, vần:</b> góp phần tạo âm hưởng và mạch cảm xúc.</li></ul><h3>3. Cách đọc</h3><p>Đọc toàn bài để nắm mạch cảm xúc; xác định hình ảnh nổi bật; phân tích từ ngữ và thủ pháp nghệ thuật; cuối cùng khái quát tư tưởng, tình cảm được gửi gắm.</p><h3>4. Khi viết đoạn phân tích</h3><p>Nêu nhận xét → dẫn chứng phù hợp → phân tích từ ngữ/hình ảnh → chỉ ra tác dụng → liên hệ với chủ đề.</p>`},
+story:{title:"Đọc hiểu truyện ngắn và tiểu thuyết",html:`<h3>1. Đặc trưng</h3><p>Truyện tự sự tái hiện đời sống thông qua chuỗi sự kiện, nhân vật, người kể chuyện và các chi tiết nghệ thuật.</p><h3>2. Thành tố quan trọng</h3><ul><li><b>Cốt truyện:</b> hệ thống sự kiện được tổ chức theo một trình tự nhất định.</li><li><b>Tình huống truyện:</b> hoàn cảnh đặc biệt làm bộc lộ tính cách hoặc vấn đề tư tưởng.</li><li><b>Nhân vật:</b> được khắc họa qua ngoại hình, hành động, lời nói, tâm lí và quan hệ.</li><li><b>Người kể chuyện, điểm nhìn:</b> chi phối cách câu chuyện được kể và tiếp nhận.</li></ul><h3>3. Cách phân tích</h3><p>Đặt nhân vật vào tình huống; theo dõi diễn biến; chọn chi tiết tiêu biểu; phân tích cách kể và tác dụng của chúng đối với chủ đề.</p>`},
+argument:{title:"Đọc hiểu văn bản nghị luận",html:`<h3>1. Khái niệm</h3><p>Văn bản nghị luận sử dụng lí lẽ và bằng chứng để làm sáng tỏ một vấn đề, thuyết phục người đọc hoặc người nghe.</p><h3>2. Thành phần</h3><ul><li><b>Luận đề:</b> vấn đề bao quát được bàn luận.</li><li><b>Luận điểm:</b> những ý chính triển khai luận đề.</li><li><b>Lí lẽ:</b> cơ sở giải thích, phân tích, suy luận.</li><li><b>Bằng chứng:</b> sự việc, số liệu, trích dẫn hoặc ví dụ làm căn cứ.</li></ul><h3>3. Cách đọc</h3><p>Xác định vấn đề; tóm tắt các luận điểm; xem xét mối quan hệ giữa lí lẽ và bằng chứng; đánh giá tính logic, thuyết phục và thái độ của người viết.</p>`},
+fantasy:{title:"Yếu tố kì ảo trong truyện truyền kì",html:`<h3>1. Khái quát</h3><p>Truyện truyền kì thường kết hợp chuyện lạ, yếu tố hoang đường với những vấn đề của đời sống con người và xã hội.</p><h3>2. Biểu hiện</h3><ul><li>Nhân vật hoặc thế lực siêu nhiên.</li><li>Không gian, thời gian khác thường.</li><li>Sự kiện vượt khỏi quy luật đời sống thông thường.</li></ul><h3>3. Vai trò</h3><p>Yếu tố kì ảo có thể tạo sức hấp dẫn, mở rộng thế giới nghệ thuật, thể hiện ước mơ công lí, bộc lộ thái độ phê phán hoặc làm nổi bật số phận nhân vật. Không nên chỉ kể lại chi tiết mà cần phân tích tác dụng trong toàn bộ tác phẩm.</p>`}
+,"chinh-ta":{title:"Mẹo chính tả tiếng Việt",html:`<h3>1. Dấu hỏi và dấu ngã trong từ láy</h3>
+<p>Nếu đã biết thanh của một tiếng trong từ láy, có thể dựa vào tiếng ấy để chọn dấu hỏi hoặc dấu ngã cho tiếng còn lại. Hai nhóm thanh cần nhớ:</p>
+<ul>
+<li><b>Ngang, sắc</b> → thường chọn <b>hỏi</b> (ví dụ: vông → viển vông; mát → mát mẻ)</li>
+<li><b>Huyền, nặng</b> → thường chọn <b>ngã</b> (ví dụ: ràng → rõ ràng; chặt → chặt chẽ)</li>
+</ul>
+<p><i>Nhớ:</i> Em huyền mang nặng ngã đau, Anh ngang sắc thuốc hỏi đau chỗ nào.</p>
+<p>Ngoại lệ: một số trường hợp ngang/sắc đi với ngã; huyền đi với hỏi; cần xét nguyên từ Hán Việt.</p>
+
+<h3>2. Hỏi và ngã trong từ Hán Việt và khẩu ngữ</h3>
+<p><b>Bảy âm đầu thường gợi dấu ngã:</b> m, n, nh, v, l, d, ng/ngh (Mình Nên Nhớ Viết Là Dấu Ngã).</p>
+<ul>
+<li>m, n, nh: mã lực, từ mẫu, nỗ lực, nhẫn nại</li>
+<li>v, l: vĩnh viễn, vãng lai, lữ hành</li>
+<li>d, ng/ngh: hướng dẫn, diễm lệ, ngưỡng mộ, nghĩa vụ</li>
+</ul>
+<p>Ngoại lệ cần nhớ: <b>ngả</b>.</p>
+<p>Nhóm thường mang dấu hỏi: mở đầu bằng nguyên âm (ảo ảnh, ủy lạo) hoặc ch, kh, gi (chứng chỉ, khả ái, giảng giải).</p>
+<p>Dạng nói gọn khẩu ngữ thường mang dấu hỏi: ảnh (anh ấy), ổng, cổ, bả; trỏng, trển, bển, ngoải; hổm (hôm ấy); chửa (chưa).</p>
+
+<h3>3. Tách tiếng để chọn dấu theo nghĩa</h3>
+<ul>
+<li><b>Nổi / Nỗi:</b> Nổi = hiện lên, trội lên, khả năng (chợ nổi, nổi trội, làm không nổi). Nỗi = điều cảm thấy, trải qua (nỗi nhục, nỗi niềm, đến nỗi).</li>
+<li><b>Nghỉ / Nghĩ:</b> Nghỉ = tạm dừng (nhà nghỉ, nghỉ ngơi). Nghĩ = hoạt động trí óc (cạn nghĩ, nghĩ cách).</li>
+<li><b>Mảnh / Mãnh:</b> Mảnh = phần tách ra, dáng nhỏ (mảnh vỡ, mảnh mai). Mãnh = sức mạnh (mãnh thú, mãnh liệt); ma mãnh, ranh mãnh.</li>
+<li><b>Kỷ / Kỹ:</b> Kỷ gắn bản thân (vị kỷ, tri kỷ, kỷ niệm, thế kỷ). Kỹ = cẩn thận hoặc tài nghệ (kỹ lưỡng, kỹ thuật, tuyệt kỹ).</li>
+</ul>
+
+<h3>4. Mười một cặp từ dễ lẫn</h3>
+<ul>
+<li>Bàng quan (thái độ đứng ngoài) / bàng quang (cơ quan)</li>
+<li>Căn dặn / căn vặn (hỏi cho ra lẽ)</li>
+<li>Chặn đường / chặng đường (đoạn đường)</li>
+<li>Chắp bút (ghép nối) / chấp bút (cầm bút soạn)</li>
+<li>Giả thuyết / giả thiết (điều đã cho trong toán)</li>
+<li>Hàng ngày / hằng ngày (ngày nào cũng vậy → hằng)</li>
+<li>Mải mê (chăm chú quên việc) / mãi mê (kéo dài)</li>
+<li>Nói suôn (trôi chảy) / nói suông (chỉ nói không hành động)</li>
+<li>Thăm quan (thăm viếng) / tham quan (đến tận nơi tìm hiểu)</li>
+<li>Tri thức (hiểu biết) / trí thức (người lao động trí óc)</li>
+<li>Yếu điểm (điểm cốt yếu) / điểm yếu (mặt hạn chế)</li>
+</ul>
+
+<h3>5. Âm đầu và âm cuối trong từ láy, tượng thanh</h3>
+<p>Dựa âm đầu tiếng đã biết để kiểm tra tiếng kia (chặt → chặt chẽ). Nhóm ch/tr, s/gi/v, h/ng.</p>
+<p>Ghi nhớ s (âm mạnh) và x (âm nhẹ, thoát hơi) qua tiếng động.</p>
+<p>Nhìn âm cuối: quang quác (ng – c); râm ran (m – n).</p>
+`},
+"doc-hieu-tho":{title:"Công thức đọc hiểu thơ",html:`<h3>1. Quy trình làm bài</h3>
+<ol>
+<li>Đọc thật kĩ câu hỏi, gạch chân từ khóa.</li>
+<li>Xác định dạng câu hỏi: nhận biết – thông hiểu – phân tích – vận dụng.</li>
+<li>Tìm từ ngữ, hình ảnh, chi tiết làm dẫn chứng.</li>
+<li>Trả lời theo công thức, ngắn gọn nhưng đủ ý.</li>
+</ol>
+
+<h3>2. Nhóm câu hỏi thường gặp</h3>
+<ul>
+<li><b>Nhận biết:</b> thể thơ, phương thức biểu đạt, biện pháp tu từ, từ ngữ / hình ảnh.</li>
+<li><b>Thông hiểu:</b> nội dung, ý nghĩa, cảm xúc, tác dụng.</li>
+<li><b>Phân tích:</b> phân tích hình ảnh, từ ngữ, biện pháp nghệ thuật.</li>
+<li><b>Vận dụng:</b> bài học, thông điệp, liên hệ bản thân.</li>
+</ul>
+
+<h3>3. Nhận biết cơ bản</h3>
+<p><b>Công thức xác định thể thơ:</b> đếm số tiếng mỗi dòng. Lục bát = 6–8; thơ tự do = số tiếng không đều.</p>
+<p><b>Phương thức biểu đạt:</b> miêu tả, biểu cảm, tự sự, nghị luận, thuyết minh.</p>
+
+<h3>4. Chủ thể trữ tình – nhân vật trữ tình</h3>
+<p>Chủ thể trữ tình = người đang cắt tiếng nói cảm xúc trong bài thơ (có thể xưng tôi, ta, em, con, chúng ta). Không phải lúc nào cũng trùng hoàn toàn với tác giả.</p>
+<p>Cách nhận biết: nhìn vào đại từ xưng hô; xem ai đang nhớ, thương, buồn, vui; xem cảm xúc hướng tới ai / điều gì.</p>
+<p>Mẫu: Nhân vật trữ tình trong đoạn thơ là …, người đang bộc lộ cảm xúc … đối với …</p>
+
+<h3>5. Phân tích hình ảnh – ngôn ngữ – nhịp thơ</h3>
+<p><b>Hình ảnh thơ:</b> hình ảnh giàu sức gợi (trăng, mẹ, dòng sông, cánh cò…). Công thức 3 bước: (1) Chỉ ra hình ảnh/chi tiết → (2) Nêu vẻ đẹp, đặc điểm, ý nghĩa → (3) Nêu cảm xúc/tư tưởng hình ảnh gợi ra.</p>
+<p><b>Biện pháp tu từ thường gặp:</b> so sánh, nhân hóa, ẩn dụ, hoán dụ, điệp từ/điệp ngữ, liệt kê, câu hỏi tu từ, đảo ngữ.</p>
+<p>Công thức phân tích tác dụng: gọi tên biện pháp → tác dụng nội dung (nhấn mạnh gì?) → tác dụng cảm xúc/nghệ thuật (gợi hình, gợi cảm, tăng nhạc điệu).</p>
+<p><b>Nhịp thơ – giọng điệu:</b> nhịp là cách ngắt dòng khi đọc. Tác dụng: tạo nhạc tính, làm nổi bật cảm xúc, phù hợp nội dung. Giọng điệu thường gặp: tha thiết, trầm lắng, xót xa, vui tươi, hào hùng, tự hào.</p>
+
+<h3>6. Thông điệp – bài học – checklist</h3>
+<p>Thông điệp: bài thơ muốn nhấn nhủ điều gì? Trả lời theo 2 ý: thông điệp + lí giải. Mẫu: Thông điệp em tâm đắc nhất là … vì …</p>
+<p>Bài học / liên hệ: khẳng định thông điệp → lí giải dựa vào nội dung → liên hệ bản thân / cuộc sống.</p>
+<p><b>Checklist tự kiểm:</b> đúng yêu cầu đề? có dẫn chứng rõ ràng? có phân tích làm rõ ý? có gắn với cảm xúc/chủ đề? trình bày gọn, mạch lạc, dễ hiểu?</p>
+<p><b>Lỗi cần tránh:</b> trả lời lan man; kể lại đoạn thơ mà không phân tích; không có dẫn chứng; chỉ nêu tên biện pháp mà không nêu tác dụng; gọi nhầm tác giả là nhân vật trữ tình.</p>
+`},
+"doc-hieu-truyen":{title:"Đặc trưng & công thức đọc hiểu truyện",html:`<h3>1. Truyện là gì? 5 điều cần tìm</h3>
+<p>Truyện là tác phẩm kể về nhân vật, sự việc, tình huống; qua đó gửi gắm tư tưởng và cảm xúc.</p>
+<p>Đọc hiểu truyện cần tìm: <b>ai?</b> – <b>chuyện gì?</b> – <b>ý nghĩa gì?</b> – <b>tác giả muốn nói gì?</b></p>
+<p>5 điều cần tìm: (1) Nhân vật (2) Ngôi kể (3) Sự việc / cốt truyện (4) Chi tiết nổi bật (5) Chủ đề / thông điệp.</p>
+
+<h3>2. Đặc trưng thể loại</h3>
+<ul>
+<li><b>Truyện ngắn:</b> tác phẩm tự sự cỡ nhỏ; cốt truyện gọn; ít nhân vật; tập trung một tình huống hoặc khoảnh khắc; chi tiết cô đúc, giàu sức gợi. Thiên về độ nén.</li>
+<li><b>Tiểu thuyết hiện đại:</b> tác phẩm tự sự cỡ lớn; phản ánh đời sống rộng; nhiều sự kiện, nhiều tuyến nhân vật; kết cấu linh hoạt, đa dạng. Thiên về độ mở.</li>
+</ul>
+
+<h3>3. Quy trình vàng làm bài</h3>
+<ol>
+<li>Đọc đề, gạch từ khóa.</li>
+<li>Gọi tên dạng câu hỏi.</li>
+<li>Tìm dẫn chứng trong văn bản.</li>
+<li>Trả lời đủ ý: ý chính + dẫn chứng + phân tích ngắn.</li>
+<li>Soát lỗi, kiểm tra trọng tâm.</li>
+</ol>
+<p>3 phần không được thiếu: Ý chính – Dẫn chứng – Phân tích ngắn.</p>
+
+<h3>4. Các dạng phân tích</h3>
+<p><b>Dạng 1 – Phân tích nhân vật:</b> Giới thiệu lai lịch/hoàn cảnh/ngoại hình → nêu phẩm chất 1 + dẫn chi tiết + phân tích → phẩm chất 2 → chọn phẩm chất nổi bật → khái quát kiểu người/lớp người → chốt nghệ thuật xây dựng nhân vật + thông điệp.</p>
+<p><b>Dạng 2 – Phân tích đoạn/tác phẩm:</b> Nội dung (chủ đề, tư tưởng, ý nghĩa, giá trị nhân văn) + Nghệ thuật (ngôi kể, điểm nhìn, tình huống, cốt truyện, ngôn ngữ, giọng kể, chi tiết).</p>
+<p><b>Dạng 3 – Phân tích chủ đề:</b> Nêu chủ đề → chứng minh qua nhân vật, tình huống, chi tiết → đánh giá ý nghĩa và bài học.</p>
+<p><b>Dạng 4 – Phân tích chi tiết/hình ảnh:</b> Xác định vị trí → nêu tác dụng với cốt truyện → với nhân vật → làm rõ ý nghĩa biểu tượng/thông điệp.</p>
+<p><b>Dạng 5 – Phân tích ngôn ngữ:</b> Kiểu ngôn ngữ (đối thoại, độc thoại, khẩu ngữ…) → hình thức nổi bật → tác dụng khắc họa nhân vật, thể hiện tâm trạng, làm câu chuyện sinh động.</p>
+
+<h3>5. 5 chữ vàng & lỗi cần tránh</h3>
+<p>Hiểu đúng – Dẫn chứng – Phân tích – Liên hệ – Trình bày.</p>
+<p>Lỗi mất điểm: kể lại truyện quá nhiều; trả lời sai trọng tâm; thiếu dẫn chứng; phân tích chung chung; quên nghệ thuật.</p>
+`},
+"nghi-luan":{title:"Văn bản nghị luận",html:`<h3>1. Khái niệm</h3>
+<p>Văn bản nghị luận dùng lí lẽ và dẫn chứng để bàn bạc, phân tích, đánh giá và thuyết phục người đọc/người nghe về một vấn đề. Mục đích: làm sáng tỏ vấn đề và thuyết phục.</p>
+
+<h3>2. Thành phần cốt lõi</h3>
+<ul>
+<li><b>Luận đề:</b> vấn đề, tư tưởng hoặc quan điểm bao trùm toàn bài (thường ở nhan đề hoặc mở đầu).</li>
+<li><b>Luận điểm:</b> ý kiến chính được triển khai để làm rõ luận đề.</li>
+<li><b>Luận cứ = Lí lẽ + Dẫn chứng.</b></li>
+<li><b>Lí lẽ:</b> giải thích, phân tích, lập luận – trả lời “Vì sao điều đó đúng?”.</li>
+<li><b>Dẫn chứng:</b> sự việc, con người, số liệu, ví dụ, chi tiết – trả lời “Lấy gì để chứng minh?”.</li>
+</ul>
+<p>Mẹo nhớ: Luận điểm = ý chính | Lí lẽ = giải thích | Dẫn chứng = chứng minh.</p>
+
+<h3>3. Cách đọc – nhận diện</h3>
+<ol>
+<li>Xác định vấn đề đang được bàn luận.</li>
+<li>Tìm các luận điểm chính của đoạn/bài.</li>
+<li>Nhận ra lí lẽ (phần giải thích, phân tích).</li>
+<li>Khoanh dẫn chứng (ví dụ, số liệu, sự việc cụ thể).</li>
+</ol>
+
+<h3>4. Nghị luận xã hội</h3>
+<p>Bàn về vấn đề đời sống xã hội hoặc tư tưởng, đạo lí; định hướng nhận thức và hành động.</p>
+<p>Dạng thường gặp: nghị luận về tư tưởng/đạo lí; về hiện tượng đời sống; về vấn đề xã hội đặt ra từ tác phẩm/ngữ liệu.</p>
+<p><b>Cách triển khai:</b> Nêu vấn đề → Giải thích → Phân tích (biểu hiện – nguyên nhân – tác động) → Bàn luận mở rộng hoặc phản đề → Rút ra bài học nhận thức và hành động.</p>
+<p>Dẫn chứng nên tiêu biểu, chân thực, gần gũi, thời sự. Bám sát vấn đề, lí lẽ rõ ràng, thể hiện chính kiến tích cực.</p>
+`},
+"thong-tin":{title:"Đặc trưng văn bản thông tin",html:`<h3>1. Nội dung</h3>
+<p>Dữ liệu trong văn bản thông tin là sự thật / phát biểu được kiểm chứng bằng bằng chứng cụ thể. Mang tính khách quan → tạo độ chính xác, đáng tin cậy.</p>
+<ul>
+<li><b>Dữ liệu sơ cấp:</b> thu thập trực tiếp (quan sát, phỏng vấn, điều tra, thí nghiệm). Giá trị thực tiễn nhưng có thể mang thiên kiến người thu thập.</li>
+<li><b>Dữ liệu thứ cấp:</b> khai thác gián tiếp từ nguồn có sẵn. Đa dạng, nhiều chiều nhưng độ tin cậy phụ thuộc nguồn gốc.</li>
+</ul>
+
+<h3>2. Hình thức</h3>
+<p>Ngoài ngôn ngữ, văn bản thông tin còn dùng yếu tố hình thức: nhan đề, đề mục, sa-pô, chú thích ảnh, bảng số liệu, biểu đồ, sơ đồ, lược đồ, mô hình… Phương tiện phi ngôn ngữ giúp truyền tải sinh động, dễ hiểu.</p>
+
+<h3>3. Cước chú & trích dẫn</h3>
+<ul>
+<li><b>Cước chú:</b> giải thích thêm / ghi nguồn; đặt ở chân trang hoặc cuối văn bản.</li>
+<li><b>Trích dẫn trực tiếp:</b> đưa nguyên văn trong dấu ngoặc kép.</li>
+<li><b>Trích dẫn gián tiếp:</b> diễn đạt lại bằng lời mình, vẫn trung thành với ý gốc.</li>
+</ul>
+
+<h3>4. Cấu trúc & mạch lạc</h3>
+<p>Văn bản thường gồm: chủ đề – ý chính – ý phụ. Ý chính có thể là từ, cụm từ hoặc câu chủ đề ở đầu/cuối đoạn.</p>
+
+<h3>5. Các mô hình tổ chức thông tin</h3>
+<ol>
+<li>Theo trật tự thời gian</li>
+<li>Theo không gian / bao quát → cụ thể</li>
+<li>Theo nhân – quả</li>
+<li>Theo tầm quan trọng</li>
+<li>Theo so sánh – tương phản</li>
+<li>Theo khía cạnh / góc nhìn</li>
+<li>Theo vấn đề – giải pháp</li>
+<li>Theo phân loại / liệt kê</li>
+</ol>
+<p>Đọc văn bản thông tin: xác định chủ đề – ý chính – dữ liệu – cách tổ chức thông tin.</p>
+`},
+"tong-quan-vh":{title:"Tổng quan văn học Việt Nam",html:`<h3>I. Văn học dân gian</h3>
+<p><b>Khái niệm:</b> Những tác phẩm nghệ thuật ngôn từ truyền miệng, sản phẩm của quá trình sáng tác tập thể, thường gắn liền và tham gia vào mọi mặt của đời sống cộng đồng; thể hiện nhận thức, tư tưởng, tình cảm của nhân dân về tự nhiên, xã hội, con người.</p>
+<p><b>Đặc trưng:</b> Tính truyền miệng; tính tập thể; tính thực hành (ra đời trong lao động, vui chơi, lễ hội…).</p>
+<p><b>Hệ thống thể loại:</b> Thần thoại, sử thi, truyền thuyết, truyện cổ tích, truyện ngụ ngôn, truyện cười, tục ngữ, câu đố, ca dao, dân ca, vè, truyện thơ, chèo…</p>
+<p><b>Giá trị:</b> Giá trị nhận thức phong tục và đời sống dân tộc; giá trị giáo dục, sắc sảo về đạo lí làm người; giá trị thẩm mĩ.</p>
+
+<h3>II. Văn học viết</h3>
+<p>Sáng tác của cá nhân, ghi lại bằng chữ viết. Hình thức văn tự: chữ Hán, chữ Nôm, chữ quốc ngữ.</p>
+<p><b>Văn học trung đại (X – hết XIX):</b></p>
+<ul>
+<li>X – hết XIV: Văn học chữ Hán ra đời; chữ Nôm xuất hiện; yêu nước, hào hùng.</li>
+<li>XV – XVII: Chữ Hán + chữ Nôm phát triển; từ ngoại cảm sang phản ánh, phê phán.</li>
+<li>XVIII – nửa đầu XIX: Cực thịnh chữ Nôm; trào lưu nhân đạo chủ nghĩa.</li>
+<li>Nửa cuối XIX: Văn học yêu nước chống Pháp; tiếp tục trào lưu nhân đạo.</li>
+</ul>
+<p>Đặc điểm nội dung: chủ nghĩa yêu nước; chủ nghĩa nhân đạo; cảm hứng thế sự.</p>
+<p>Đặc điểm nghệ thuật: quy phạm và phá vỡ quy phạm; khuynh hướng trang nhã và xu hướng bình dị; tiếp thu – dân tộc hóa.</p>
+
+<p><b>Văn học hiện đại:</b></p>
+<ul>
+<li>1900–1945: từ đầu XX đến 1945 – hiện đại hóa (3 giai đoạn).</li>
+<li>1945–1975: văn học cách mạng.</li>
+<li>Sau 1975: quan tâm nhân cách, đời sống nội tâm, triết lí nhân sinh.</li>
+</ul>
+`},
+"vh-trung-dai":{title:"Văn học trung đại Việt Nam",html:`<h3>1. Khái quát</h3>
+<p>Sáng tác của tầng lớp trí thức, ghi bằng chữ viết, mang dấu ấn cá nhân. Văn tự: chữ Hán – chữ Nôm. Thể loại chính: văn xuôi, thơ, văn biền ngẫu.</p>
+
+<h3>2. Các giai đoạn</h3>
+<ul>
+<li><b>TK X–XIV:</b> Yêu nước hào hùng; văn học chữ Hán ra đời; chữ Nôm xuất hiện. Ví dụ: Nam quốc sơn hà, Hịch tướng sĩ, Bạch Đằng giang phú.</li>
+<li><b>TK XV–XVII:</b> Chữ Hán + chữ Nôm phát triển; từ ngoại cảm sang phản ánh, phê phán. Tác giả tiêu biểu: Nguyễn Trãi, Nguyễn Du, Nguyễn Bỉnh Khiêm.</li>
+<li><b>TK XVIII – nửa đầu XIX:</b> Cực thịnh chữ Nôm; trào lưu nhân đạo chủ nghĩa. Tác phẩm tiêu biểu: Truyện Kiều, Hồ Xuân Hương, Hoàng Lê nhất thống chí.</li>
+<li><b>Nửa cuối TK XIX:</b> Giảng Pháp, âm hưởng bi tráng; tiếp tục tư tưởng canh tân. Tác giả: Nguyễn Đình Chiểu, Nguyễn Khuyến, Tú Xương, Nguyễn Trường Tộ.</li>
+</ul>
+
+<h3>3. Nội dung lớn</h3>
+<ul>
+<li>Chủ nghĩa yêu nước: độc lập, tự chủ, tự hào dân tộc.</li>
+<li>Chủ nghĩa nhân đạo: thương người, đề cao quyền sống – hạnh phúc – tự do.</li>
+<li>Cảm hứng thế sự: việc đời, nhân tình thế thái, hiện thực xã hội.</li>
+</ul>
+
+<h3>4. Nghệ thuật lớn</h3>
+<ul>
+<li>Tính quy phạm và sự phá vỡ tính quy phạm.</li>
+<li>Khuynh hướng trang nhã và xu hướng bình dị.</li>
+<li>Tiếp thu tinh hoa văn học nước ngoài và dân tộc hóa.</li>
+<li>Thành tựu dân tộc hóa: chữ Nôm, lục bát, song thất lục bát, hát nói.</li>
+</ul>
+
+<h3>5. Thể loại tiêu biểu</h3>
+<p><b>Thơ trung đại:</b> Thơ Đường luật (ngũ ngôn / thất ngôn / tứ tuyệt / bát cú – luật bằng/trắc, niêm, đối); thơ Nôm Đường luật; thơ trào phúng.</p>
+<p><b>Truyện trung đại:</b> Truyện Nôm (lục bát / song thất lục bát); truyện truyền kì; tiểu thuyết chương hồi.</p>
+
+<h3>6. Tác gia tiêu biểu</h3>
+<p><b>Nguyễn Trãi:</b> Nhà chính trị, yêu nước, thương dân. Văn chính luận, thơ Nôm (Quốc âm thi tập), Úc Trai thi tập. Nghệ thuật: thơ Nôm giản dị dân tộc.</p>
+<p><b>Nguyễn Du:</b> Đại thi hào dân tộc. Truyện Kiều (lục bát). Nghệ thuật: ngôn ngữ tinh tế, điển cố nhuần nhuyễn, miêu tả nội tâm sâu sắc, hòa quyện trữ tình – tự sự.</p>
+`},
+"van-luat":{title:"Vần – Luật – Niêm – Đối trong thơ",html:`<h3>1. Quy ước bằng – trắc</h3>
+<ul>
+<li><b>Thanh BẰNG:</b> thanh ngang (không dấu) và thanh huyền.</li>
+<li><b>Thanh TRẮC:</b> sắc, hỏi, ngã, nặng.</li>
+<li>Khi xét luật – niêm – đối, chỉ cần quy mỗi tiếng về B hoặc T.</li>
+</ul>
+
+<h3>2. Vần (hiệp vần)</h3>
+<p>Tiếng cuối câu có phần vần giống hoặc gần giống nhau.</p>
+<ul>
+<li>Bát cú: thường gieo ở câu 1, 2, 4, 6, 8.</li>
+<li>Tứ tuyệt: thường gieo ở câu 1, 2, 4.</li>
+<li>Câu 3, 5, 7 không gieo vần; chủ yếu dùng vần Bằng.</li>
+</ul>
+<p><b>Theo vị trí:</b> Vần chân (cuối dòng); vần lưng (giữa dòng).</p>
+<p><b>Các loại:</b> vần liên (hai dòng liên tiếp); vần cách; vần tiếp, vần chéo, vần ôm, vần 3 chữ giống thơ Đường luật (AABA), vần hỗn hợp, vần nối, vần sóng, vần leo.</p>
+<p><b>Mức độ hòa âm:</b> chính vần (trùng khớp) → thông vần (gần âm) → cưỡng vần (gượng ép) → lạc vần (không hòa hợp, cần tránh).</p>
+
+<h3>3. Luật</h3>
+<p>Xác định theo chữ thứ 2 của câu 1. Chữ 2 là B → Luật Bằng; chữ 2 là T → Luật Trắc.</p>
+<p>“Nhất, tam, ngũ bất luận” – “Nhị, tứ, lục phân minh”.</p>
+
+<h3>4. Niêm (dính)</h3>
+<p>Chữ thứ 2 của hai câu niêm với nhau phải cùng thanh.</p>
+<ul>
+<li>Tứ tuyệt: câu 2 niêm với câu 3.</li>
+<li>Bát cú: 1–8, 2–3, 4–5, 6–7 niêm với nhau.</li>
+</ul>
+
+<h3>5. Đối (sóng đối)</h3>
+<p>Cân xứng giữa hai câu về cấu trúc ngữ pháp, từ loại và thanh điệu. Đối ý – đối từ loại – đối thanh.</p>
+<ul>
+<li>Thất ngôn bát cú: đối ở cặp Thực (3–4) và cặp Luận (5–6).</li>
+<li>Tứ tuyệt không bắt buộc đối.</li>
+</ul>
+
+<h3>Gợi ý quan sát</h3>
+<p>Nhìn chữ thứ 2 để xác định luật → nhìn tiếng cuối để nhận ra vần → so cặp câu để nhận ra niêm và đối.</p>
+<p><b>Ví dụ nhanh – Bánh trôi nước (Hồ Xuân Hương):</b> chữ 2 câu 1 “em” = B → luật Bằng. Câu 2 “nổi” = T; câu 3 “nát” = T → đúng niêm.</p>
+<p><b>Qua đèo Ngang (Bà Huyện Thanh Quan):</b> chữ 2 câu 1 “tới” (bước tới…) xét theo bản; cặp Thực và Luận dễ quan sát phép đối.</p>
+`}
+
+};
+const $=s=>document.querySelector(s), savedKey="gocvan_saved",notesKey="gocvan_notes";
+let activeCategory="",query="";
+function saved(){try{return JSON.parse(localStorage.getItem(savedKey)||"[]")}catch{return []}}
+function toast(msg){let t=$("#toast");t.textContent=msg;t.style.display="block";setTimeout(()=>t.style.display="none",2200)}
+function card(w){let is=saved().includes(w.id);return `<article class="work"><div class="cover" style="background:${w.color}"><span class="type">${w.tag}</span><b>${w.title}</b><em>${w.author}</em></div><div class="workbody"><div class="meta"><span>${w.genre} · ${w.period}</span><span>${w.year}</span></div><h3>${w.title}</h3><div class="sub">${w.author}</div><p>${w.desc}</p><div class="cardactions"><button class="smallbtn primary" data-read="${w.id}">Đọc giới thiệu tác phẩm →</button><button class="smallbtn" data-save="${w.id}" aria-label="Lưu tác phẩm">${is?"★ Đã lưu":"☆ Lưu"}</button></div></div></article>`}
+function filtered(){let arr=works.filter(w=>(!activeCategory||w.genre===activeCategory)&&(!$("#genreFilter").value||w.genre===$("#genreFilter").value)&&(!$("#periodFilter").value||w.period===$("#periodFilter").value)&&(!query||(w.title+" "+w.author+" "+w.genre+" "+w.desc).toLowerCase().includes(query.toLowerCase())));if($("#sortFilter").value==="title")arr.sort((a,b)=>a.title.localeCompare(b.title,"vi"));return arr}
+function render(){let arr=filtered();$("#worksGrid").innerHTML=arr.length?arr.map(card).join(""):`<div class="empty">Không tìm thấy tác phẩm phù hợp. Hãy thử từ khóa hoặc bộ lọc khác.</div>`;$("#resultCount").textContent=`Hiển thị ${arr.length} / ${works.length} tác phẩm trong thư viện.`;$("#savedGrid").innerHTML=saved().length?works.filter(w=>saved().includes(w.id)).map(card).join(""):`<div class="empty">Bạn chưa lưu tác phẩm nào. Hãy chọn biểu tượng dấu trang ở một tác phẩm nhé.</div>`;document.querySelectorAll(".cat").forEach(b=>b.classList.toggle("selected",b.dataset.category===activeCategory))}
+function openReader(id){let w=works.find(x=>x.id===id);if(!w)return;$("#readerTitle").textContent=w.title;let note=JSON.parse(localStorage.getItem(notesKey)||"{}")[id]||"";$("#readerContent").innerHTML=`<div class="reader-meta">${w.author}　·　${w.genre}　·　${w.period}　·　${w.year}</div><p><b>Giới thiệu:</b> ${w.summary}</p><div class="reader-content">${w.body.replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;")}</div><p class="sub"><b>Ghi chú nguồn:</b> ${w.rights}</p><div class="reader-tools"><button id="readerSave">${saved().includes(id)?"★ Đã lưu":"☆ Lưu tác phẩm"}</button><button id="fontDown">A−</button><button id="fontUp">A+</button></div><h3 style="margin-top:24px">Ghi chú của bạn</h3><p class="sub">Ghi chú được lưu trên trình duyệt hiện tại.</p><textarea class="notearea" id="noteText" placeholder="Viết cảm nhận, câu hỏi hoặc ý chính...">${note.replaceAll("<","&lt;")}</textarea><button class="btn" id="saveNote" style="margin-top:10px">Lưu ghi chú</button>`;$("#readerOverlay").classList.add("show");let size=17;$("#fontDown").onclick=()=>{$(".reader-content").style.fontSize=(size=Math.max(13,size-1))+"px"};$("#fontUp").onclick=()=>{$(".reader-content").style.fontSize=(size=Math.min(25,size+1))+"px"};$("#readerSave").onclick=()=>toggleSave(id);$("#saveNote").onclick=()=>{let n=JSON.parse(localStorage.getItem(notesKey)||"{}");n[id]=$("#noteText").value;localStorage.setItem(notesKey,JSON.stringify(n));toast("Đã lưu ghi chú")}}
+function toggleSave(id){let s=saved();s=s.includes(id)?s.filter(x=>x!==id):[...s,id];localStorage.setItem(savedKey,JSON.stringify(s));render();let b=$("#readerSave");if(b)b.textContent=s.includes(id)?"★ Đã lưu":"☆ Lưu tác phẩm";toast(s.includes(id)?"Đã thêm vào mục đã lưu":"Đã bỏ khỏi mục đã lưu")}
+function openLesson(key){let l=lessons[key];if(!l)return;$("#lessonTitle").textContent=l.title;$("#lessonContent").innerHTML=l.html;$("#lessonOverlay").classList.add("show")}
+document.addEventListener("click",e=>{let r=e.target.closest("[data-read]"),s=e.target.closest("[data-save]"),l=e.target.closest("[data-lesson]");if(r)openReader(r.dataset.read);if(s)toggleSave(s.dataset.save);if(l){e.preventDefault();openLesson(l.dataset.lesson)}if(e.target.matches("[data-close]"))e.target.closest(".overlay").classList.remove("show")});
+$("#categories").addEventListener("click",e=>{let b=e.target.closest("[data-category]");if(!b)return;activeCategory=activeCategory===b.dataset.category?"":b.dataset.category;$("#genreFilter").value="";render();$("#library").scrollIntoView({behavior:"smooth"})});
+$("#searchBtn").onclick=()=>{query=$("#searchInput").value.trim();render();$("#library").scrollIntoView({behavior:"smooth"})};$("#searchInput").addEventListener("keydown",e=>{if(e.key==="Enter")$("#searchBtn").click()});
+["genreFilter","periodFilter","sortFilter"].forEach(id=>$("#"+id).addEventListener("change",()=>{activeCategory="";render()}));
+$("#clearFilters").onclick=e=>{e.preventDefault();activeCategory="";query="";$("#searchInput").value="";$("#genreFilter").value="";$("#periodFilter").value="";render()};
+$("#themeBtn").onclick=()=>{document.body.classList.toggle("dark");localStorage.setItem("gocvan_dark",document.body.classList.contains("dark"));$("#themeBtn").textContent=document.body.classList.contains("dark")?"☀":"☾"};
+if(localStorage.getItem("gocvan_dark")==="true"){document.body.classList.add("dark");$("#themeBtn").textContent="☀"}
+$("#menuBtn").onclick=()=>$("#navlinks").classList.toggle("open");$("#navlinks").addEventListener("click",e=>{if(e.target.tagName==="A")$("#navlinks").classList.remove("open")});
+document.querySelectorAll(".overlay").forEach(o=>o.addEventListener("click",e=>{if(e.target===o)o.classList.remove("show")}));document.addEventListener("keydown",e=>{if(e.key==="Escape")document.querySelectorAll(".overlay.show").forEach(o=>o.classList.remove("show"))});
+
+$("#examFab").addEventListener("click",()=>$("#examOverlay").classList.add("show"));
+const eventOverlay=$("#eventOverlay");
+function openEvent(){eventOverlay.classList.add("show");}
+$("#eventFab").addEventListener("click",openEvent);
+$("#closeEvent").addEventListener("click",()=>eventOverlay.classList.remove("show"));
+$("#hideEventToday").addEventListener("change",e=>{
+ if(e.target.checked){sessionStorage.setItem("gocvan_event_dismissed","1");toast("Đã ghi nhận lựa chọn trong phiên này.");}
+ else{sessionStorage.removeItem("gocvan_event_dismissed");}
+});
+
+render();
+</script>
+</body></html>
